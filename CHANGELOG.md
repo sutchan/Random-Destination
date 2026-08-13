@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [2.5.1]
+### Fixed
+- **layout.tsx**: 移除多余且未触发规则的 `eslint-disable react/no-danger` 指令。
+- **not-found.tsx**: 将 `<a href="/">` 替换为 `next/link` 的 `Link` 组件，走客户端导航。
+- **manifest.ts**: 将 PWA `theme_color` 由黑色 `#000000` 改为品牌橙 `#f97316`，匹配 UI 主色。
+
 ## [3.4.0]
 ### Added
 - **全量行政区划数据补全**: 完成全量中国行政区划数据补全 (34个省级行政区，包含所有地级市及下属县区)。
