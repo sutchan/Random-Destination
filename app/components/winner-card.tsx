@@ -10,26 +10,16 @@ import {
 } from "@/app/components/ui/card"
 import { Button } from "@/app/components/ui/button"
 import { Badge } from "@/app/components/ui/badge"
-import { Heart, ExternalLink, RotateCcw, Sparkles, Target, Trophy } from "lucide-react"
+import { Heart, ExternalLink, RotateCcw, Sparkles, Trophy } from "lucide-react"
+import type { Translation } from "@/app/locales/en"
 
 interface WinnerCardProps {
-  t: {
-    destinySays: string
-    viewDetails: string
-    close: string
-    loading: string
-    spinResult: string
-    aiThinking: string
-    recommended: string
-    aiPowered: string
-    retry: string
-  }
+  t: Translation
   winner: string
   favorites: string[]
   toggleFavorite: (item: string) => void
   isLoadingDetails: boolean
   destinationDetails: { intro: string; link: string } | null
-  onClose: () => void
   error: string | null
   onRetry: () => void
 }
@@ -42,7 +32,6 @@ export const WinnerCard = React.memo(function WinnerCard({
   toggleFavorite,
   isLoadingDetails,
   destinationDetails,
-  onClose,
   error,
   onRetry,
 }: WinnerCardProps) {

@@ -28,14 +28,11 @@ const en = {
   startSpin: "Spin Now",
   destinySays: "Destiny says you go to:",
   viewDetails: "View Details",
-  close: "Close",
   loading: "Loading...",
   spinResult: "Spin Result",
   aiThinking: "AI is generating travel tips for you...",
   recommended: "Highly Recommended",
   aiPowered: "Powered by Gemini 3 Flash",
-  readyToExplore: "Ready to Explore?",
-  readyDesc: "Click the center of the wheel to start your next adventure and let AI pick the perfect destination for you.",
   retry: "Retry",
   browseRegions: "Browse Regions",
   all: "All Provinces",
@@ -43,3 +40,6 @@ const en = {
 };
 
 export default en;
+
+// 共享翻译类型，避免各组件内联重复定义导致与 locales 漂移
+export type Translation = typeof en;

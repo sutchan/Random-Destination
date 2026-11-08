@@ -20,11 +20,22 @@ function getAIClient(): GoogleGenAI | null {
 }
 
 function getRateLimitKey(ip: string): string {
-  return ip
+  // SEC-010: 取 x-forwarded-for 首个 IP，避免伪造转发链绕过限流
+  return ip.split(",")[0].trim() || "unknown"
+}
+
+// SEC-011: 清理过期条目，避免模块级 Map 无限增长导致内存泄漏
+function pruneRateLimitStore(now: number) {
+  for (const [key, record] of rateLimitStore) {
+    if (now > record.resetTime) {
+      rateLimitStore.delete(key)
+    }
+  }
 }
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now()
+  pruneRateLimitStore(now)
   const key = getRateLimitKey(ip)
   const record = rateLimitStore.get(key)
 
@@ -73,7 +84,8 @@ export async function POST(request: NextRequest) {
     }
 
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      // SEC-012: 模型名可通过 GEMINI_MODEL 环境变量覆盖，避免使用预览/不稳定命名（需人工核对可用性）
+      model: process.env.GEMINI_MODEL || "gemini-3-flash-preview",
       contents: `Provide a brief introduction (max 100 characters) and a Wikipedia link for the location: ${sanitizedLocation}. Return in JSON format with keys: intro, link. Language: ${language === "zh-CN" ? "Chinese" : "English"}.`,
       config: {
         responseMimeType: "application/json",
@@ -97,6 +109,16 @@ export async function POST(request: NextRequest) {
 
     // Validate and sanitize response
     const data = JSON.parse(response.text)
+
+    // SEC-013: 结构化校验，确保返回包含预期字段
+    if (
+      typeof data !== "object" ||
+      data === null ||
+      typeof (data as { intro?: unknown }).intro !== "string" ||
+      typeof (data as { link?: unknown }).link !== "string"
+    ) {
+      throw new Error("Invalid AI response shape")
+    }
 
     // Ensure link is a valid URL
     try {

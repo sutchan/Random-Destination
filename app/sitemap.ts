@@ -22,13 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       // 主要功能锚点页（帮助搜索引擎理解站点结构）
-      url: `${SITE_URL}/#wheel`,
+      url: `${SITE_URL}/#wheel-wrapper`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/#settings`,
+      url: `${SITE_URL}/#btn-settings`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,

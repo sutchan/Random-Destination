@@ -45,35 +45,10 @@ import {
 } from "lucide-react"
 import type { DestinationList } from "@/app/hooks/use-destination"
 import type { Region } from "@/app/lib/china-data"
+import type { Translation } from "@/app/locales/en"
 
 interface SettingsSheetProps {
-  t: {
-    settings: string
-    manageDestinations: string
-    manageDesc: string
-    myFavorites: string
-    noFavorites: string
-    history: string
-    clear: string
-    noHistory: string
-    listSettings: string
-    selectList: string
-    createList: string
-    createListDesc: string
-    listName: string
-    listNamePlaceholder: string
-    create: string
-    preset: string
-    delete: string
-    currentList: string
-    presetNoEdit: string
-    addItemPlaceholder: string
-    add: string
-    emptyList: string
-    browseRegions: string
-    all: string
-    switchToList: string
-  }
+  t: Translation
   lists: DestinationList[]
   activeListId: string
   setActiveListId: (id: string) => void

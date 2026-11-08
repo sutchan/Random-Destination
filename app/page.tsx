@@ -7,6 +7,7 @@ import { Wheel } from "@/app/components/wheel"
 import { AppHeader } from "@/app/components/app-header"
 import { useDestination } from "@/app/hooks/use-destination"
 import { CHINA_REGIONS } from "@/app/lib/china-data"
+import { VERSION_LABEL } from "@/app/lib/version"
 import { Button } from "@/app/components/ui/button"
 import { ChevronRight, RotateCcw } from "lucide-react"
 import en from "@/app/locales/en"
@@ -224,7 +225,6 @@ export default function Page() {
                 toggleFavorite={toggleFavorite}
                 isLoadingDetails={isLoadingDetails}
                 destinationDetails={destinationDetails}
-                onClose={() => setWinner(null)}
                 error={error}
                 onRetry={() => winner && fetchDestinationDetails(winner)}
               />
@@ -246,7 +246,7 @@ export default function Page() {
 
       <footer id="app-footer" className="py-6 border-t text-center text-xs text-muted-foreground">
         <div className="container mx-auto px-4">
-          <p>© 2026 Random Destination Wheel v3.4.0 | Data v1.4.0. All rights reserved.</p>
+          <p>© 2026 Random Destination Wheel {VERSION_LABEL} | Data v1.4.0. All rights reserved.</p>
         </div>
       </footer>
     </div>

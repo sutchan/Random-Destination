@@ -1,10 +1,13 @@
 # CHANGELOG
 
-## [2.5.1]
-### Fixed
-- **layout.tsx**: 移除多余且未触发规则的 `eslint-disable react/no-danger` 指令。
-- **not-found.tsx**: 将 `<a href="/">` 替换为 `next/link` 的 `Link` 组件，走客户端导航。
-- **manifest.ts**: 将 PWA `theme_color` 由黑色 `#000000` 改为品牌橙 `#f97316`，匹配 UI 主色。
+## [3.5.0]
+### Changed
+- **版本统一**: 确立 `package.json#version` 为唯一版本源，全局对齐至 v3.5.0；页脚改为构建期注入 `V<semver>· build <10位>`（见 `next.config.ts` 与 `app/lib/version.ts`）。
+- **wheel.tsx**: 修复转盘落点逻辑——以当前旋转为基准归一化，保证第二次及以后的同挂载抽奖落点命中随机选中扇区。
+- **next.config.ts (安全)**: CSP `script-src` 移除 `'unsafe-eval'`，`connect-src` 仅保留 `'self'`；补充 `Strict-Transport-Security` (HSTS)。
+- **app/api/destination/route.ts**: 限流器增加 TTL 清理（避免内存泄漏），并取 `x-forwarded-for` 首个 IP 作为限流键。
+- **依赖**: 移除未使用的 `@base-ui/react`、`@hookform/resolvers`；`eslint-config-next` 对齐 Next 15.x。
+- **README.md**: 移除不实功能描述（预算预估/图片预览代码不存在）；清理被提交的 PWA 构建产物（`public/sw.js` 加入 `.gitignore`）。
 
 ## [3.4.0]
 ### Added
@@ -101,6 +104,12 @@
 ### Changed
 - 同步并更新所有文件的版本号至 v2.5.0。
 - 更新 README 文档以包含新功能说明。
+
+## [2.5.1]
+### Fixed
+- **layout.tsx**: 移除多余且未触发规则的 `eslint-disable react/no-danger` 指令。
+- **not-found.tsx**: 将 `<a href="/">` 替换为 `next/link` 的 `Link` 组件，走客户端导航。
+- **manifest.ts**: 将 PWA `theme_color` 由黑色 `#000000` 改为品牌橙 `#f97316`，匹配 UI 主色。
 
 ## [2.4.0]
 ### Added
