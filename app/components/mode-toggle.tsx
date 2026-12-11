@@ -7,11 +7,13 @@ import { Button } from "@/app/components/ui/button"
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  // 主题图标需客户端挂载后才能确定；用 useSyncExternalStore 读取挂载状态，
+  // 避免在 effect 内同步 setState（react-hooks/set-state-in-effect）。
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 
   const cycleTheme = React.useCallback(() => {
     if (theme === "light") setTheme("dark")

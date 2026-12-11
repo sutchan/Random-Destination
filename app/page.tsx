@@ -36,6 +36,9 @@ const locales = {
 // js-index-maps: Build Map for repeated province/city lookups (O(1) vs O(n))
 const provinceMap = new Map(CHINA_REGIONS.map(r => [r.name, r]))
 
+// 稳定的空路径引用，保证 useMemo 依赖稳定
+const EMPTY_PATH: string[] = []
+
 export default function Page() {
   const {
     lists, setLists, activeListId, setActiveListId, activeList,
@@ -58,29 +61,27 @@ export default function Page() {
   const [drillDownPath, setDrillDownPath] = React.useState<string[]>([])
 
   // rerender-derived-state-no-effect: Derive currentLevelItems during render, not effects
+  // 非预设列表不参与下钻，故其有效路径恒为空（无需 effect 重置，避免级联渲染）。
+  const effectiveDrillPath = activeListId === "preset-provinces" ? drillDownPath : EMPTY_PATH
+
   const currentLevelItems = React.useMemo(() => {
     if (activeListId === "preset-provinces") {
-      if (drillDownPath.length === 0) {
+      if (effectiveDrillPath.length === 0) {
         return CHINA_REGIONS.map(r => r.name)
-      } else if (drillDownPath.length === 1) {
-        const province = provinceMap.get(drillDownPath[0])
+      } else if (effectiveDrillPath.length === 1) {
+        const province = provinceMap.get(effectiveDrillPath[0])
         return province?.children?.map(c => c.name) || []
-      } else if (drillDownPath.length === 2) {
-        const province = provinceMap.get(drillDownPath[0])
+      } else if (effectiveDrillPath.length === 2) {
+        const province = provinceMap.get(effectiveDrillPath[0])
         const cityMap = new Map(province?.children?.map(c => [c.name, c]) || [])
-        const city = cityMap.get(drillDownPath[1])
+        const city = cityMap.get(effectiveDrillPath[1])
         return city?.children?.map(co => co.name) || []
       }
       return []
     } else {
       return activeList.items
     }
-  }, [activeListId, activeList.items, drillDownPath])
-  React.useEffect(() => {
-    if (activeListId !== "preset-provinces" && drillDownPath.length > 0) {
-      setDrillDownPath([])
-    }
-  }, [activeListId, drillDownPath.length])
+  }, [activeListId, activeList.items, effectiveDrillPath])
 
   // rerender-functional-setstate: Memoize lang toggle
   const toggleLang = React.useCallback(() => {
@@ -101,7 +102,7 @@ export default function Page() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          location: [...drillDownPath, winnerName].join(" "),
+          location: [...effectiveDrillPath, winnerName].join(" "),
           language: lang,
         }),
       })
@@ -122,7 +123,7 @@ export default function Page() {
     } finally {
       setIsLoadingDetails(false)
     }
-  }, [drillDownPath, lang])
+  }, [effectiveDrillPath, lang])
 
   // PERF-002: useCallback for spin handler
   const handleSpinEnd = React.useCallback(async (winnerName: string) => {
@@ -158,7 +159,7 @@ export default function Page() {
     setDestinationDetails(null)
   }, [])
 
-  const canDrillDown = activeListId === "preset-provinces" && drillDownPath.length < 2 && currentLevelItems.length > 0
+  const canDrillDown = activeListId === "preset-provinces" && effectiveDrillPath.length < 2 && currentLevelItems.length > 0
 
   return (
     <div id="app-container" className="min-h-screen bg-background text-foreground flex flex-col">
@@ -203,23 +204,23 @@ export default function Page() {
         <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
           {/* 左栏：转盘舞台 */}
           <div id="wheel-wrapper" className="flex flex-col items-center gap-6">
-            {drillDownPath.length > 0 && (
+            {effectiveDrillPath.length > 0 && (
               <div id="drill-down-nav" className="flex flex-wrap items-center gap-1.5 rounded-full border border-hairline bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
                 <Button variant="ghost" size="sm" className="h-6 px-2 text-xs" onClick={resetDrillDown}>
                   <RotateCcw className="mr-1 h-3 w-3" />
                   {t.insightReset}
                 </Button>
-                {drillDownPath.map((name, i) => (
-                  <React.Fragment key={i}>
-                    <ChevronRight className="h-3 w-3 opacity-50" />
-                    <span className={i === drillDownPath.length - 1 ? "text-foreground" : ""}>{name}</span>
-                  </React.Fragment>
-                ))}
+{effectiveDrillPath.map((name, i) => (
+                <React.Fragment key={i}>
+                  <ChevronRight className="h-3 w-3 opacity-50" />
+                  <span className={i === effectiveDrillPath.length - 1 ? "text-foreground" : ""}>{name}</span>
+                </React.Fragment>
+              ))}
               </div>
             )}
 
             <Wheel
-              key={`${activeListId}-${drillDownPath.join("-")}`}
+              key={`${activeListId}-${effectiveDrillPath.join("-")}`}
               items={currentLevelItems}
               onSpinEnd={handleSpinEnd}
               spinText={t.startSpin}
@@ -236,7 +237,7 @@ export default function Page() {
                 winner={winner}
                 candidates={currentLevelItems}
                 hitIndex={currentLevelItems.indexOf(winner)}
-                path={drillDownPath}
+                path={effectiveDrillPath}
                 isPreset={activeListId === "preset-provinces"}
                 favorites={favorites}
                 toggleFavorite={toggleFavorite}

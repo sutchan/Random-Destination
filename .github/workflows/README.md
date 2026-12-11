@@ -10,4 +10,4 @@
 > npm run build
 > ```
 >
-> CI 建设任务（lint + test + build）已登记在 [`docs/tasks.md`](../docs/tasks.md) O-06。
+> CI 建设任务（lint + test + build）已登记在 [`docs/tasks.md`](../../docs/tasks.md) O-06。

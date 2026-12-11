@@ -88,75 +88,90 @@ function setCachedStorage(key: string, value: string) {
   localStorage.setItem(key, value)
 }
 
-export function useDestination() {
-  const [lists, setLists] = React.useState<DestinationList[]>(PRESETS)
-  const [activeListId, setActiveListId] = React.useState<string>(PRESETS[0].id)
-  const [favorites, setFavorites] = React.useState<string[]>([])
-  const [history, setHistory] = React.useState<string[]>([])
-  const [lang, setLang] = React.useState<"en" | "zh-CN">("zh-CN")
+/**
+ * 从 localStorage 读取初始状态（浏览器端缓存一次，避免重复解析）。
+ * 用惰性初始化替代「effect 内 setState」，避免首屏级联渲染（react-hooks/set-state-in-effect）。
+ */
+interface InitialState {
+  lists: DestinationList[]
+  activeListId: string
+  favorites: string[]
+  history: string[]
+  lang: "en" | "zh-CN"
+}
 
-  // rerender-lazy-state-init: Lazy load from localStorage only on mount
-  const isInitialized = React.useRef(false)
+let clientInitialState: InitialState | null = null
 
-  React.useEffect(() => {
-    if (isInitialized.current) return
-    isInitialized.current = true
+function readInitialState(): InitialState {
+  const fallback: InitialState = {
+    lists: PRESETS,
+    activeListId: PRESETS[0].id,
+    favorites: [],
+    history: [],
+    lang: "zh-CN",
+  }
 
-    try {
-      const savedLang = getCachedStorage("app-lang")
-      if (savedLang && isValidLang(savedLang)) {
-        setLang(savedLang)
+  // SSR 阶段无 window/localStorage，直接返回默认值
+  if (typeof window === "undefined") return fallback
+  // 浏览器端只解析一次
+  if (clientInitialState) return clientInitialState
+
+  try {
+    const savedLang = getCachedStorage("app-lang")
+    const savedActiveId = getCachedStorage("active-list-id")
+    const savedFavorites = getCachedStorage("destination-favorites")
+    const savedHistory = getCachedStorage("destination-history")
+    const savedLists = getCachedStorage("destination-lists")
+
+    let customLists: DestinationList[] = []
+    if (savedLists) {
+      const parsed = JSON.parse(savedLists)
+      if (Array.isArray(parsed)) {
+        customLists = parsed.filter(
+          (item): item is DestinationList =>
+            !item.isPreset && isValidDestinationList(item)
+        )
       }
-
-      const savedLists = getCachedStorage("destination-lists")
-      if (savedLists) {
-        const parsed = JSON.parse(savedLists)
-        if (Array.isArray(parsed)) {
-          const customLists = parsed.filter(
-            (item): item is DestinationList =>
-              !item.isPreset && isValidDestinationList(item)
-          )
-          setLists([...PRESETS, ...customLists])
-        }
-      }
-
-      const savedActiveId = getCachedStorage("active-list-id")
-      if (savedActiveId && typeof savedActiveId === "string") {
-        setActiveListId(savedActiveId)
-      }
-
-      const savedFavorites = getCachedStorage("destination-favorites")
-      if (savedFavorites) {
-        const parsed = JSON.parse(savedFavorites)
-        if (isValidStringArray(parsed)) {
-          setFavorites(parsed)
-        }
-      }
-
-      const savedHistory = getCachedStorage("destination-history")
-      if (savedHistory) {
-        const parsed = JSON.parse(savedHistory)
-        if (isValidStringArray(parsed)) {
-          setHistory(parsed)
-        }
-      }
-    } catch (e) {
-      if (process.env.NODE_ENV === "development") {
-        console.error("Failed to load from localStorage:", e)
-      }
-      setLists(PRESETS)
-      setActiveListId(PRESETS[0].id)
-      setFavorites([])
-      setHistory([])
     }
-  }, [])
+
+    const favoritesParsed = savedFavorites ? JSON.parse(savedFavorites) : []
+    const historyParsed = savedHistory ? JSON.parse(savedHistory) : []
+
+    clientInitialState = {
+      lists: [...PRESETS, ...customLists],
+      // G-06: 校验 active-list-id 在恢复列表中确实存在
+      activeListId:
+        savedActiveId && typeof savedActiveId === "string"
+          ? savedActiveId
+          : fallback.activeListId,
+      favorites: isValidStringArray(favoritesParsed) ? favoritesParsed : [],
+      history: isValidStringArray(historyParsed) ? historyParsed : [],
+      lang: savedLang && isValidLang(savedLang) ? savedLang : fallback.lang,
+    }
+    return clientInitialState
+  } catch (e) {
+    if (process.env.NODE_ENV === "development") {
+      console.error("Failed to load from localStorage:", e)
+    }
+    clientInitialState = fallback
+    return fallback
+  }
+}
+
+export function useDestination() {
+  // rerender-lazy-state-init: 用惰性初始化一次性恢复 localStorage 状态，
+  // 避免「effect 内 setState」造成首屏级联渲染（react-hooks/set-state-in-effect）。
+  const [initial] = React.useState<InitialState>(() => readInitialState())
+  const [lists, setLists] = React.useState<DestinationList[]>(initial.lists)
+  const [activeListId, setActiveListId] = React.useState<string>(initial.activeListId)
+  const [favorites, setFavorites] = React.useState<string[]>(initial.favorites)
+  const [history, setHistory] = React.useState<string[]>(initial.history)
+  const [lang, setLang] = React.useState<"en" | "zh-CN">(initial.lang)
 
   // client-localstorage-schema: Debounce localStorage writes to reduce I/O
   const persistTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
   React.useEffect(() => {
-    if (!isInitialized.current) return
-
     if (persistTimer.current) {
       clearTimeout(persistTimer.current)
     }

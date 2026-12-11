@@ -32,6 +32,14 @@
 - [x] **D-06** 社区健康文件：新建 `.github/` 目录，补齐 `CONTRIBUTING.md`（贡献指南）、`CODE_OF_CONDUCT.md`（贡献者公约 2.1 简体中文版）、`SECURITY.md`（安全策略）、`SUPPORT.md`（获取支持）、`GOVERNANCE.md`（维护者与治理）、`ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml`、`PULL_REQUEST_TEMPLATE.md`、`workflows/README.md`。
 - [x] **D-07** 版本基线校正：洞察面板提交已在源文件头标注 v3.6.0 但权威源 `package.json#version` 仍为 3.5.0；本轮统一至 3.6.0 并同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值、`next.config.ts` 与 `app/lib/version.ts` 文件头、README 版本标题、`docs/` 各文档版本基线、`docs/openapi.yaml` 的 `info.version`，CHANGELOG 补 [3.6.0] 小节。
 
+## 本轮已完成的洞察界面重构与构建链路修复（2026-12-11）
+- [x] **O-04** `zh-CN` 增加 `satisfies Translation` 静态约束（G-09），并补 `back` 键；两语言词条键一一对应由编译期保证。
+- [x] **O-09** 自托管 Geist 字体：字体文件落 `app/fonts/Geist-latin.woff2`，`app/layout.tsx` 由 `next/font/google` 改为 `next/font/local`，构建不再依赖 `fonts.googleapis.com` / `fonts.gstatic.com`。
+- [x] **O-15（部分）** 转盘空态文案由硬编码「请先添加目的地」改为 `t.insightEmptyWheel` 走 i18n（G-03）；三级下钻空态的解释性文案仍待补。
+- [x] **O-19** `eslint-config-next` 由 v15.5.29 升级至 v16.5.1：v15 依赖 `@rushstack/eslint-patch`，在 ESLint 9.39 下无法定位内部锚点文件导致 lint 门禁整体崩溃；v16 为原生 flat config，崩溃消除。
+- [x] **V-01** 完整依赖环境下实跑门禁：`tsc --noEmit` 通过、`vitest` 21/21 通过（新增 9 例洞察逻辑用例）、`next build` 可跑通至类型检查阶段（自托管字体后不再卡死）。
+- [x] **G-03（部分）** 清除 `wheel.tsx` 与 `settings-sheet.tsx` 的硬编码中文/英文文案（`请先添加目的地`、`Back`），改走 locale。
+
 ## 归档统计
-- 已归档：24 项（基线 5 + 实现 11 + 二轮 6 + 社区治理 2）
+- 已归档：31 项（基线 5 + 实现 11 + 二轮 6 + 社区治理 2 + 本轮 7）
 - 最后更新：2026-12-11

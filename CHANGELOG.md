@@ -18,6 +18,13 @@
 ### Changed
 - **版本统一**: `package.json#version` 升至 **3.6.0**，并同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值、`next.config.ts` 与 `app/lib/version.ts` 文件头、README 版本标题、`docs/` 各文档版本基线与 `docs/openapi.yaml` 的 `info.version`。此前洞察面板提交已在源文件头标注 v3.6.0 但权威源仍为 3.5.0，本次一并校正。
 - **i18n**: `app/locales/{en,zh-CN}.ts` 补齐洞察面板相关词条（`insightReset` / `insightEmptyWheel` / `insightIdleTitle` / `insightIdleDesc` / `insightIdleCandidates` / `insightHitCellLabel` / `insightCandidates` / `insightRank` / `insightRankUnknown` / `insightMetricCandidates` / `insightMetricRank` / `insightMetricLevel` / `insightBriefLabel` / `back`），两语言键一一对应。
+- **自托管字体（O-09）**: `app/layout.tsx` 由 `next/font/google` 改为 `next/font/local`，字体文件落 `app/fonts/Geist-latin.woff2`。构建期不再请求 `fonts.googleapis.com` / `fonts.gstatic.com`，受限网络下不再超时阻塞构建。
+- **lint 门禁修复（O-19）**: `eslint-config-next` 由 `^15.4.9` 升级至 `^16.5.1`。v15 依赖 `@rushstack/eslint-patch`，该补丁在 ESLint 9.39 下无法定位内部锚点文件，导致 `npm run lint` 与 `next build` 整体崩溃；v16 为原生 flat config，无该依赖。`eslint.config.mjs` 同步改为 `...next` 展开并补充 `ignores`（含 `.tmp/**`）。
+- **i18n 硬编码清理（G-03）**: `wheel.tsx` 空态「请先添加目的地」改为 `t.insightEmptyWheel`；`settings-sheet.tsx` 的 `Back` 改为 `t.back`；`page.tsx` 的「重置」与下钻按钮文案改走 locale。
+
+### Fixed
+- **类型约束（G-09）**: `app/locales/zh-CN.ts` 增加 `satisfies Translation`，两语言词条键缺失在编译期即报错。
+- **localFont 类型**: 移除 `next/font/local` 不支持的 `subsets` 选项（该选项仅 Google 字体可用），修复构建期类型错误。
 
 ## [3.5.0]
 ### Changed
