@@ -8,6 +8,8 @@ export interface WheelSegment {
   textX: number
   textY: number
   textRotation: number
+  /** 文字字号（viewBox 单位，100 = 整个转盘直径） */
+  fontSize: number
 }
 
 export const SEGMENT_COLORS = [
@@ -24,6 +26,22 @@ export const SEGMENT_COLORS = [
 // js-cache-function-results: 段生成结果缓存
 const segmentCache = new Map<string, WheelSegment[]>()
 
+/**
+ * 根据扇区数量计算文字排版参数。
+ * 扇区越多 → 字号越小、允许显示的字符越少、文字半径越靠近外圈（避免相互压盖）。
+ */
+export function computeTextLayout(itemCount: number): {
+  fontSize: number
+  maxChars: number
+  textRadius: number
+} {
+  if (itemCount <= 6) return { fontSize: 3.8, maxChars: 6, textRadius: 32 }
+  if (itemCount <= 12) return { fontSize: 3.2, maxChars: 4, textRadius: 33 }
+  if (itemCount <= 20) return { fontSize: 2.6, maxChars: 3, textRadius: 34 }
+  if (itemCount <= 30) return { fontSize: 2.2, maxChars: 2, textRadius: 35 }
+  return { fontSize: 1.9, maxChars: 2, textRadius: 36 }
+}
+
 export function generateWheelSegments(items: string[]): WheelSegment[] {
   if (items.length === 0) return []
   const cacheKey = items.join("|")
@@ -31,6 +49,7 @@ export function generateWheelSegments(items: string[]): WheelSegment[] {
   if (cached) return cached
 
   const segmentAngle = 360 / items.length
+  const { fontSize, maxChars, textRadius } = computeTextLayout(items.length)
   const result = items.map((item, index) => {
     const startAngle = index * segmentAngle - 90
     const endAngle = startAngle + segmentAngle
@@ -43,17 +62,18 @@ export function generateWheelSegments(items: string[]): WheelSegment[] {
     const largeArc = segmentAngle > 180 ? 1 : 0
     const pathD = `M 50 50 L ${x1} ${y1} A 48 48 0 ${largeArc} 1 ${x2} ${y2} Z`
     const midAngle = ((startAngle + endAngle) / 2) * (Math.PI / 180)
-    const textX = 50 + 32 * Math.cos(midAngle)
-    const textY = 50 + 32 * Math.sin(midAngle)
+    const textX = 50 + textRadius * Math.cos(midAngle)
+    const textY = 50 + textRadius * Math.sin(midAngle)
     const textRotation = (startAngle + endAngle) / 2 + 90
 
     return {
       path: pathD,
-      text: item.length > 6 ? item.slice(0, 6) + "…" : item,
+      text: item.length > maxChars ? item.slice(0, maxChars) + "…" : item,
       color: SEGMENT_COLORS[index % SEGMENT_COLORS.length],
       textX,
       textY,
       textRotation,
+      fontSize,
     }
   })
 
