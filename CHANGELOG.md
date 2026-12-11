@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [Unreleased]
+### Changed
+- **文档事实校正**: `docs/specification.md` §5 补「扇区文字排版」参数行并把字体来源由 `next/font/google` 改为 `next/font/local` 自托管；§7 质量验证表由「需在依赖完整环境执行」更新为实跑通过（tsc / lint / vitest 25 例 / next build）。
+- **过期风险描述清理**: `docs/02-deployment.md`、`docs/06-faq-troubleshooting.md`、`docs/07-optimization.md` 中「O-09 自托管字体为待办风险」改为已完成事实（构建不再依赖外网），O-10 测试覆盖背景由「仅 1 个测试文件」更新为 2 文件 25 例。
+- **任务台账口径对齐**: `docs/tasks.md` 与 `docs/tasks-done.md` 消除两处并存——已完成的 `D-01`（文档体系）与 `V-01`（依赖环境门禁）移入归档文件并从主清单移除；审查基线条目原以 `D-01`~`D-05` 编号与「文档完善」系列冲突，改为 `B-01`~`B-05`；新建归档项改用未占用的 `T-18`（历史 `T-17` 已重编号为 `V-01`）；归档统计与主清单实时指标按实际条目数校正为 33 / 4 / 5 / 15。
+
 ## [3.7.0]
 ### Added
 - **转盘文字排版自适应**: `app/lib/wheel-math.ts` 新增 `computeTextLayout(itemCount)`，按扇区数分档返回 `{ fontSize, maxChars, textRadius }`；`WheelSegment` 增加 `fontSize` 字段，`generateWheelSegments` 依此计算文字半径并截断超长名称，`app/components/wheel.tsx` 改用 `segment.fontSize` 取代原先硬编码的 `items.length > 8 ? "3" : "3.8"`。

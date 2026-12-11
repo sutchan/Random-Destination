@@ -32,6 +32,7 @@
 ## 本轮已完成的社区治理任务（2026-12-11）
 - [x] **D-06** 社区健康文件：新建 `.github/` 目录，补齐 `CONTRIBUTING.md`（贡献指南）、`CODE_OF_CONDUCT.md`（贡献者公约 2.1 简体中文版）、`SECURITY.md`（安全策略）、`SUPPORT.md`（获取支持）、`GOVERNANCE.md`（维护者与治理）、`ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml`、`PULL_REQUEST_TEMPLATE.md`、`workflows/README.md`。
 - [x] **D-07** 版本基线校正：洞察面板提交已在源文件头标注 v3.6.0 但权威源 `package.json#version` 仍为 3.5.0；本轮统一至 3.6.0 并同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值、`next.config.ts` 与 `app/lib/version.ts` 文件头、README 版本标题、`docs/` 各文档版本基线、`docs/openapi.yaml` 的 `info.version`，CHANGELOG 补 [3.6.0] 小节。
+- [x] **D-01** 新建系统文档体系：新增 `docs/INDEX.md` 索引与 `docs/01-overview.md`~`docs/07-optimization.md` 全套文档、`docs/openapi.yaml`、`docs/specification.md`（权威规范）、`docs/QUICK_REFERENCE.md`、`docs/WIREFRAME_SPEC.md`，确立「权威规范 + 速查 + 原型 + 任务」四层结构。
 
 ## 本轮已完成的洞察界面重构与构建链路修复（2026-12-11）
 - [x] **O-04** `zh-CN` 增加 `satisfies Translation` 静态约束（G-09），并补 `back` 键；两语言词条键一一对应由编译期保证。
@@ -47,6 +48,6 @@
 - [x] **T-18** 转盘文字排版随扇区数量自适应：`app/lib/wheel-math.ts` 新增 `computeTextLayout(itemCount)` 分档返回字号/截断长度/文字半径，`WheelSegment` 增加 `fontSize` 字段，`app/components/wheel.tsx` 改用 `segment.fontSize` 取代硬编码字号。修复 34 个省级名称在 384px 转盘内标签相互压盖不可读的缺陷（>30 档字号降至 1.9、截断 2 字符、半径外移至 36），实测相邻标签包围盒无实质重叠；新增 4 例单测。
 
 ## 归档统计
-- 已归档：32 项（基线 5 + 实现 16 + 社区治理 2 + 洞察重构 6 + 门禁与排版 3）
+- 已归档：33 项（基线 5 + 实现 16 + 文档/社区治理 3 + 洞察重构 6 + 门禁与排版 3）
 - 说明：审查基线条目原以 `D-01`~`D-05` 编号，与「文档完善」系列冲突，已改为 `B-01`~`B-05`；历史 `T-17` 已重编号为 `V-01`。
 - 最后更新：2026-12-12

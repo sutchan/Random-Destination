@@ -22,7 +22,7 @@
 | 代码质量 | 核心逻辑已模块化，但存在 React 反模式与硬编码 | `settings-sheet.tsx:101-130` updater 内副作用；`:495` `Back` 硬编码 |
 | 功能正确性 | 转盘落点已修复；三级下钻数据缺失 | `wheel-math.ts#computeTargetRotation`；`china-data.ts` 仅两级 |
 | 架构 | 服务端代理密钥合理；单机内存态限制扩展 | `app/api/destination/route.ts:6`；`standalone` 部署 |
-| 性能 | 动态导入/memo/缓存已用；首屏字体与 SW 有风险 | `page.tsx` 动态导入；`layout.tsx:5` `next/font/google`；`next-pwa` v5 |
+| 性能 | 动态导入/memo/缓存已用；字体已自托管，SW 仍有风险 | `page.tsx` 动态导入；`layout.tsx` `next/font/local`；`next-pwa` v5 |
 | 安全 | 基线达标；模型与链接白名单待加强 | CSP/HSTS；`route.ts:88,124-132` |
 | UX | 双语/主题/无障碍已有基础；空态与提示不一致 | `aria-live`；G-01/G-03 |
 
@@ -90,14 +90,13 @@
 
 ## 5. 性能与可观测性
 
-### O-09 自托管字体消除离线构建风险 [P2]
-- **背景**：`layout.tsx:5` 使用 `next/font/google`（Geist），构建期访问外网；无网络时 `npm run build` 失败。
-- **方案**：选 `@fontsource/geist-sans` 自托管或改系统字体栈；移除 `next/font/google` 依赖；对比 LCP。
+### O-09 自托管字体消除离线构建风险 [P2] ✅ 已完成
+- **背景**：`layout.tsx` 使用 `next/font/google`（Geist），构建期访问外网；无网络时 `npm run build` 失败。
+- **落地**：改为 `next/font/local` 自托管 `app/fonts/Geist-latin.woff2`，构建期不再请求 `fonts.googleapis.com` / `fonts.gstatic.com`；v3.6.0 起生效（见 `docs/tasks-done.md`）。
 - **预期效果**：离线构建成功率 0 → 100%；字体请求外部依赖 1 → 0。
-- **优先级**：P2。
 
 ### O-10 测试覆盖扩充 [P1]
-- **背景**：仅 `app/lib/__tests__/wheel-math.test.ts` 1 个测试文件；API 校验、持久化校验器无覆盖。
+- **背景**：现有 `app/lib/__tests__/wheel-math.test.ts`（16 例）与 `app/lib/__tests__/insight.test.ts`（9 例）共 2 个测试文件；API 校验、持久化校验器无覆盖。
 - **方案**：Vitest 增 `route.test.ts`（mock GoogleGenAI，覆盖 400/429/500/502/URL 回退）、`use-destination.test.ts`（损坏 JSON/配额异常）；配置 `vitest.config.ts` 与覆盖率阈值（目标 ≥70% 核心模块）。
 - **预期效果**：核心模块语句覆盖率约 15% → ≥70%；回归缺陷发现前置。
 - **优先级**：P1。

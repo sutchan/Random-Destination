@@ -20,7 +20,7 @@
 | Node.js | 仓库记录 `26.13.1`（`.nvmdrc:1`，文件名非标准）；`package.json` **无 engines 字段** | Next 15 + React 19 需现代 Node；建议使用受支持的 LTS（如 20 LTS），但仓库未声明，列为待验证项 D-04 |
 | npm | 与 Node 配套；`package-lock.json` v3 | `npm ci` 可用（lock root 3.7.0 与 package.json 同步） |
 | Gemini API Key | 必需（AI 功能） | `.env.example:12`；无 key 时 `/api/destination` 返回 500 |
-| 网络 | 构建期 `next/font/google` 需访问字体源 | `app/layout.tsx:5`；离线构建风险（O-09） |
+| 网络 | 无需外网（字体已自托管） | `app/layout.tsx` 用 `next/font/local` + `app/fonts/Geist-latin.woff2`；构建不请求字体源（O-09 已完成） |
 | 运行环境 | Node 服务进程 | `output: 'standalone'`（`next.config.ts:74`）；不支持纯静态托管 |
 
 ## 2. 本地开发环境
@@ -71,7 +71,7 @@ npm run dev                  # http://localhost:3000
 ### 5.1 构建与质量门禁
 ```bash
 npm run lint        # ESLint
-npm run test        # Vitest（当前仅 wheel-math.test.ts）
+npm run test        # Vitest（wheel-math.test.ts + insight.test.ts）
 npm run build       # 生产构建
 npm start           # 启动生产服务器（默认 3000）
 ```
@@ -93,7 +93,6 @@ npm start           # 启动生产服务器（默认 3000）
 
 ## 6. 已知部署约束
 
-- `npm run build` 在无外网环境可能因 `next/font/google` 失败（O-09）。
 - `.nvmdrc` 拼写非标准，CI 若读取 `.nvmrc` 将失效（G-08）。
 - `docs/prototype.html` 是静态文件，浏览器直接打开；不是 `/docs/prototype.html` 路由。
 - 多实例部署下，限流 Map 不共享（G-10）。

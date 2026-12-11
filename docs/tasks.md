@@ -11,8 +11,8 @@
 
 ## 1. 历史修复任务（已归档，摘要）
 
-以下 17 项已完成，详见 `docs/tasks-done.md` 与 CHANGELOG 3.5.0 / 3.6.0：
-T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关卡（代码侧）；T-05 CSP+HSTS；T-06 限流 TTL；T-07 模型可配+解析校验；T-08 README/PWA 清理；T-09 死代码；T-10 sitemap 锚点；T-11 共享 Translation；T-12 依赖卫生；T-13 i18n/无障碍；T-14 API 502；T-15 去重 JSON.parse；T-16 文档路径修正；D-06 社区健康文件（.github/）。
+以下 18 项已完成，详见 `docs/tasks-done.md` 与 CHANGELOG 3.5.0 / 3.6.0 / 3.7.0：
+T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关卡（代码侧）；T-05 CSP+HSTS；T-06 限流 TTL；T-07 模型可配+解析校验；T-08 README/PWA 清理；T-09 死代码；T-10 sitemap 锚点；T-11 共享 Translation；T-12 依赖卫生；T-13 i18n/无障碍；T-14 API 502；T-15 去重 JSON.parse；T-16 文档路径修正；T-18 转盘文字排版自适应；D-01 文档体系；D-06 社区健康文件（.github/）。
 
 ---
 
@@ -20,22 +20,22 @@ T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关
 
 | ID | 优先级 | 任务 | 状态 | 责任人 | 计划完成 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-01 | P1 | 新建系统文档体系（INDEX/01~07/openapi.yaml） | **done** | Sut | 2026-11-25 | 本轮完成；含目录、索引、版本基线 |
 | D-02 | P1 | OpenAPI 校验：用 Swagger/Validator 校验 `openapi.yaml`，并生成可交互文档 | todo | Sut | 2026-12-02 | 当前为手工对齐 `route.ts`，未机器校验 |
 | D-03 | P1 | 部署文档落地验证：按 `02-deployment.md` 实际执行一次 standalone 部署并回填验证结果 | todo | Sut | 2026-12-05 | 含 reverse proxy 透传 XFF 验证 |
 | D-04 | P2 | 确认 Node 版本要求：统一 `.nvmdrc` → `.nvmrc` 并在 `package.json` 增 `engines` | todo | Sut | 2026-12-09 | 当前 `.nvmdrc=26.13.1`，无 engines |
 | D-05 | P2 | 文档与代码同步机制：在 CI 增加“README/API/CHANGELOG 与版本一致性”检查 | todo | Sut | 2026-12-16 | 依赖 CI 建立（O-06） |
 
+> D-01（新建系统文档体系）已完成，见 `docs/tasks-done.md`。审查基线的 D 编号已改为 B 编号，避免与本系列冲突。
+
 ## 3. 待验证技术细节
 
 | ID | 优先级 | 事项 | 状态 | 责任人 | 计划完成 | 验证方法 |
 | --- | --- | --- | --- | --- | --- | --- |
-| V-01 | P0 | 完整依赖环境下 `npm ci && npm run lint && npm run test && npm run build`（原 T-17） | **done** | Sut | 2026-12-11 | 已实跑：tsc 通过；vitest 21/21 通过；lint 仅剩 3 处既有 `set-state-in-effect` 报错（见 O-18）；build 见 V-07 |
 | V-02 | P1 | `GEMINI_MODEL` 默认 `gemini-3-flash-preview` 是否可用 | todo | Sut | 2026-12-02 | 真实 key 冒烟调用；不可用则改 GA 模型（O-13） |
 | V-03 | P1 | `/manifest.webmanifest` 返回 200；`/manifest.json` 404（G-02） | todo | Sut | 2026-11-30 | `curl -I` + DevTools Application |
 | V-04 | P1 | PWA 安装流程在 Chrome/Safari 实际验证 | todo | Sut | 2026-12-05 | 依赖 O-05 修复 |
 | V-05 | P1 | 三级下钻在修复后覆盖 34 省级抽样（G-01） | todo | Sut | 2026-12-02 | 自动化脚本遍历省级节点 children |
-| V-06 | P2 | `npm ci` 在 lock 同步下无警告完成 | todo | Sut | 2026-11-30 | 与 V-01 一起执行 |
+| V-06 | P2 | `npm ci` 在 lock 同步下无警告完成 | todo | Sut | 2026-11-30 | 与已归档的 V-01 一并实跑 |
 
 ---
 
@@ -46,7 +46,7 @@ T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关
 | --- | --- | --- | --- | --- |
 | O-01 | 补齐县级行政区划数据或调整产品表述 | Sut | 2026-12-02 | G-01 / V-05 |
 | O-05 | 修正 manifest 链接为 `/manifest.webmanifest` | Sut | 2026-11-30 | G-02 / V-03 |
-| O-15 | 三级下钻空态改为解释性文案并走 i18n | Sut | 2026-11-30 | G-01 / G-03 |
+| O-15 | 三级下钻空态改为解释性文案并走 i18n（转盘空态部分已完成，见 `tasks-done.md`；此处为三级下钻剩余部分） | Sut | 2026-11-30 | G-01 / G-03 |
 
 ### P1 — 下一迭代
 | ID | 任务 | 责任人 | 计划完成 | 关联 |
@@ -75,7 +75,7 @@ T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关
 ---
 
 ## 5. 实时指标（2026-12-12）
-- 历史归档：31；文档任务：5（done 1 / todo 4）；待验证：6；优化项：15（P0×3, P1×7, P2×4, P3×1）
+- 历史归档：33；文档任务：4（todo 4）；待验证：5；优化项：15（P0×3, P1×7, P2×4, P3×1）
 - 本轮完成：lint 门禁 `set-state-in-effect` 三处清零（O-18）；转盘文字排版随扇区数量自适应（新增 `computeTextLayout`，修复 34 省级名标签压盖）；洞察界面构建产物实跑验证通过（V-07：build 退出码 0 + 桌面/移动渲染实测）；版本统一至 v3.7.0
 - 当前阻塞：V-03~V-04（依赖 O-05）、V-05（依赖 O-01）、V-06（待 `npm ci` 实跑）
 - 文档体系入口：`docs/INDEX.md`；权威规范：`docs/specification.md`；社区文件：`.github/`

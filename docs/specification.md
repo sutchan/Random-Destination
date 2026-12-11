@@ -95,9 +95,10 @@ e:/Github/Random-Destination/
 | 额外整圈 | 5 圈（落点计算） | `app/lib/wheel-math.ts#computeTargetRotation` |
 | 扇区配色 | 8 色循环 | `app/lib/wheel-math.ts#SEGMENT_COLORS` |
 | 转盘尺寸 | `w-72 h-72` / `md:w-96 md:h-96`（288 / 384 px） | `app/components/wheel.tsx` |
+| 扇区文字排版 | 按扇区数分档：≤6 → 字号 3.8 / 6 字 / 半径 32；≤12 → 3.2 / 4 / 33；≤20 → 2.6 / 3 / 34；≤30 → 2.2 / 2 / 35；>30 → 1.9 / 2 / 36 | `app/lib/wheel-math.ts#computeTextLayout` |
 | 中心按钮 | `w-20 h-20` / `md:w-24 md:h-24`（80 / 96 px） | 同上 |
 | 主色 | `hsl(222.2 47.4% 11.2%)`（近黑蓝灰，非紫色） | `app/globals.css` |
-| 字体 | Geist（`next/font/google`） | `app/layout.tsx` |
+| 字体 | Geist（`next/font/local` 自托管 `app/fonts/Geist-latin.woff2`，构建不依赖外网） | `app/layout.tsx` |
 | Framework | Next.js 15 (`^15.4.9`)、React 19、Tailwind 4.1.11 | `package.json` |
 
 > 任何原型稿中的数值（如 6.5s / 8 圈 / 20 色 / 紫色主题 / v4.0.0）均为**历史设计稿**，不得当作实现规范；见 `docs/WIREFRAME_SPEC.md` 的说明栏。
@@ -117,13 +118,13 @@ e:/Github/Random-Destination/
 
 ## 7. 质量与验证
 
-| 项 | 命令 | 当前状态（2026-11-22） |
+| 项 | 命令 | 当前状态（2026-12-12） |
 | --- | --- | --- |
-| 类型检查 | `npx tsc --noEmit` | 需在依赖完整环境执行 |
-| Lint | `npm run lint` | 需在依赖完整环境执行 |
-| 单测 | `npm run test` | 仅 `wheel-math` 覆盖，待补充 |
-| 构建 | `npm run build` | 需在依赖完整环境执行 |
-| 依赖 | `npm ci` | package.json 与 lock 已同步（root 3.7.0，含 vitest） |
+| 类型检查 | `npx tsc --noEmit` | 已实跑通过，退出码 0 |
+| Lint | `npm run lint` | 已实跑通过，0 error / 0 warning |
+| 单测 | `npm run test` | 已实跑通过，2 文件 25 用例（`wheel-math` 16 + `insight` 9） |
+| 构建 | `npm run build` | 已实跑通过，退出码 0，8 个静态页，First Load JS 174 kB |
+| 依赖 | `npm ci` | package.json 与 lock 已同步（root 3.7.0，含 vitest）；干净安装实跑待补（任务 V-06） |
 
 > 环境注意：本地 `node_modules/.bin` 为空时所有脚本失败属环境问题，非代码错误；`.nvmdrc`（应为 `.nvmrc`）与构建验证问题见 G-08。
 

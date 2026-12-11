@@ -43,7 +43,7 @@ A：检查 `node_modules/.bin` 是否为空；依赖不完整会导致 `lint/tes
 A：当前 `package.json` 与 `package-lock.json` root 均为 3.7.0，devDeps 含 vitest，文件级比对一致。
 
 **Q10：为什么 `next build` 在无网络环境失败？**
-A：`app/layout.tsx` 使用 `next/font/google` 的 Geist，构建期需访问字体源；离线环境需改用本地字体或自托管（O-09）。
+A：v3.6.0 起字体已自托管（`app/layout.tsx` 用 `next/font/local` 读取 `app/fonts/Geist-latin.woff2`），构建期不再请求字体源，O-09 已关闭。若仍失败，请排查 `npm ci` 是否完整安装（任务 V-06）与其他网络依赖。
 
 **Q11：为何 `/manifest.json` 404？**
 A：`app/manifest.ts` 输出路由为 `/manifest.webmanifest`；`public/manifest.json` 已删除。修复 `layout.tsx:53` 即可（G-02）。
