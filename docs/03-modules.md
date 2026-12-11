@@ -23,7 +23,7 @@
 | 层级下钻 | `app/page.tsx`、`app/lib/china-data.ts` | 省→市→县导航 | 数据仅两级（G-01） |
 | 列表管理 | `app/hooks/use-destination.ts`、`app/components/settings-sheet.tsx` | 预设/自定义列表、收藏、历史、持久化 | 预设不可编辑；写入缺 try/catch（G-05） |
 | AI 见解 | `app/api/destination/route.ts` | 服务端代理、限流、校验 | 密钥仅服务端；错误码 400/429/500/502 |
-| 结果卡片 | `app/components/winner-card.tsx` | 结果、介绍、收藏、重试、关闭 | `aria-live="polite"` |
+| 洞察面板 | `app/components/insight/insight-panel.tsx` | 结果主视觉、层级路径、候选池色带、AI 速读、收藏、重试、关闭 | `aria-live="polite"` |
 | i18n/主题/PWA | `app/locales/*`、`theme-provider.tsx`、`next.config.ts`、`app/manifest.ts` | 双语、主题、安装 | 硬编码残留（G-03）；manifest 路径矛盾（G-02） |
 
 ## 2. 转盘抽签模块

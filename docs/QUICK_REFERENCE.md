@@ -51,7 +51,7 @@ npm start            # 启动生产服务器
 
 ## 4. 语义 ID（常用）
 
-`app-container` · `main-content` · `btn-lang-toggle` · `btn-settings` · `wheel-wrapper` · `btn-spin` · `drill-down-nav` · `drill-down-button` · `winner-card` · `btn-favorite-winner` · `btn-view-details` · `btn-close-winner` · `app-footer`
+`app-container` · `main-content` · `btn-lang-toggle` · `btn-settings` · `wheel-wrapper` · `btn-spin` · `drill-down-nav` · `insight-stage` · `winner-card` · `insight-result-name` · `insight-breadcrumb` · `insight-drill-down` · `insight-ribbon` · `insight-brief` · `insight-placeholder` · `btn-favorite-winner` · `btn-view-details` · `btn-close-winner` · `btn-retry-insight` · `app-footer`
 
 完整清单见规范附录 A。
 

@@ -43,7 +43,7 @@
 e:/Github/Random-Destination/
 ├── app/
 │   ├── api/destination/route.ts   # 服务端 AI 代理 + 限流（唯一持有 GEMINI_API_KEY）
-│   ├── components/                # app-header / settings-sheet / wheel / winner-card / mode-toggle / theme-provider / ui/
+│   ├── components/                # app-header / settings-sheet / wheel / insight/ / mode-toggle / theme-provider / ui/
 │   ├── hooks/use-destination.ts   # 列表/收藏/历史/语言状态与持久化
 │   ├── lib/
 │   │   ├── version.ts             # 构建期注入的版本标签 VERSION_LABEL
@@ -165,6 +165,10 @@ e:/Github/Random-Destination/
 ## 附录 A — 语义 ID 清单（以代码为准）
 
 `app-container`、`main-content`、`app-header`、`logo-container`、`btn-lang-toggle`、`btn-settings`、`settings-sheet`、`favorites-section`、`favorites-list`、`history-section`、`history-list`、`btn-clear-history`、`list-settings-section`、`select-list-trigger`、`create-list-dialog`、`items-management-section`、`wheel-wrapper`、`wheel-container`、`wheel-pointer`、`wheel-outer`、`wheel-spinning-part`、`wheel-segment-N`（动态）、`btn-spin`、`btn-theme-toggle`、`drill-down-nav`、`drill-down-button`、`winner-card`、`btn-favorite-winner`、`btn-view-details`、`btn-close-winner`、`app-footer`、`root-body`。
+
+**洞察界面新增 ID（v3.6.0）**：`insight-stage`、`insight-result-name`、`insight-breadcrumb`、`insight-drill-down`、`insight-ribbon`、`insight-brief`、`insight-brief-loading`、`insight-brief-error`、`insight-brief-content`、`btn-retry-insight`、`insight-placeholder`。
+
+> v3.6.0 变更：`winner-card.tsx` 删除，拆分为 `app/components/insight/` 组件族（`insight-panel` / `insight-hero` / `insight-ribbon` / `insight-brief` / `insight-placeholder`）；`winner-card` 这个 DOM id 保留在洞察面板根节点以保持兼容。`drill-down-button` 已由洞察面板内的 `insight-drill-down` 取代（原 `drill-down-button` 元素移除）。
 
 > 已移除旧文档中的 `wheel-segment-single`（代码不存在）；新增 `main-content`、`btn-theme-toggle`、`btn-close-winner`。
 

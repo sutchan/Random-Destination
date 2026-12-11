@@ -59,7 +59,7 @@
 flowchart TB
     U[浏览器/用户] --> P[app/page.tsx 页面编排]
     P --> W[components/wheel.tsx 转盘]
-    P --> C[components/winner-card.tsx 结果卡片]
+    P --> C[components/insight/ 洞察面板]
     P --> S[components/settings-sheet.tsx 设置面板]
     P --> H[hooks/use-destination.ts 状态与持久化]
     H --> LS[(localStorage 5 个键)]

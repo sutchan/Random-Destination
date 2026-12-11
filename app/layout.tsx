@@ -7,9 +7,9 @@ import { cn } from "@/app/lib/utils";
 
 // 自托管 Geist（O-09）：next/font/google 需在构建期访问 fonts.googleapis.com/gstatic，
 // 受限网络下会超时阻塞构建；改用 next/font/local 后完全离线可用。
+// 注：localFont 不支持 subsets（仅 google font 有子集概念），unicode-range 由源文件自带。
 const geist = localFont({
   src: "./fonts/Geist-latin.woff2",
-  subsets: ["latin"],
   weight: "100 900",
   variable: "--font-sans",
   display: "swap",
