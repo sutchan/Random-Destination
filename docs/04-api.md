@@ -1,6 +1,6 @@
 # 04 API 接口文档（OpenAPI 3.0.3）
 
-> 版本基线：应用 v3.5.0｜最后更新：2026-11-25
+> 版本基线：应用 v3.6.0｜最后更新：2026-12-11
 > 机器可读定义：[`openapi.yaml`](openapi.yaml)｜返回：[文档索引](INDEX.md)
 > 事实来源：`app/api/destination/route.ts`（2026-11-25 核验）
 

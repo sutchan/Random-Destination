@@ -1,4 +1,4 @@
-# 随机目的地大转盘 v3.5.0 | 数据 v1.4.0
+# 随机目的地大转盘 v3.6.0 | 数据 v1.4.0
 
 一个可自定义的旋转转盘，用于抽取随机旅游目的地，并提供 AI 驱动的见解、历史记录和收藏功能。支持“省 -> 市 -> 县”三级联动抽签。
 
@@ -36,6 +36,11 @@
 - [07 优化建议与未来展望](docs/07-optimization.md)｜[权威规范](docs/specification.md)｜[任务清单](docs/tasks.md)
 
 > 事实提醒：行政区划数据当前仅含省 → 市/区两级，第三级下钻为空（任务 O-01）；`/api/destination` 需 Node 服务端运行时，不支持纯静态托管。
+
+## 参与贡献
+
+- [贡献指南](.github/CONTRIBUTING.md)｜[贡献者公约](.github/CODE_OF_CONDUCT.md)｜[安全策略](.github/SECURITY.md)｜[获取支持](.github/SUPPORT.md)｜[治理与维护者](.github/GOVERNANCE.md)
+- 提交 Issue 请使用模板（[Bug 报告](.github/ISSUE_TEMPLATE/bug_report.yml)｜[功能建议](.github/ISSUE_TEMPLATE/feature_request.yml)），提交 PR 前先读[贡献指南](.github/CONTRIBUTING.md)。
 
 ## 开源协议
 

@@ -1,6 +1,6 @@
 # 文档索引 — Random Destination Wheel
 
-> 版本基线：应用 v3.5.0 / 数据 v1.4.0｜最后更新：2026-11-25
+> 版本基线：应用 v3.6.0 / 数据 v1.4.0｜最后更新：2026-12-11
 > 事实基线：当前工作树（HEAD `86fa183` + 未提交文档/代码改动）。本文是文档体系入口，权威实现规范见 [`specification.md`](specification.md)。
 
 ## 目录结构
@@ -26,7 +26,18 @@
 | [`tasks-done.md`](tasks-done.md) | 已归档任务 |
 | [`openapi.yaml`](openapi.yaml) | 机器可读 OpenAPI 3.0.3 定义 |
 
-### 3. 记忆文档
+### 3. 社区文件
+| 文件 | 用途 |
+| --- | --- |
+| [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | 贡献指南：开发环境、质量门禁、代码规范、版本号规则、PR 流程 |
+| [`.github/CODE_OF_CONDUCT.md`](../.github/CODE_OF_CONDUCT.md) | 贡献者公约 2.1（简体中文版） |
+| [`.github/SECURITY.md`](../.github/SECURITY.md) | 安全策略：漏洞私密报告渠道与响应时限 |
+| [`.github/SUPPORT.md`](../.github/SUPPORT.md) | 获取支持：提问渠道与提问前准备 |
+| [`.github/GOVERNANCE.md`](../.github/GOVERNANCE.md) | 维护者与治理：决策方式与权威来源 |
+| [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | Issue 表单模板（Bug 报告 / 功能建议 / 导流链接） |
+| [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md) | Pull Request 模板 |
+
+### 4. 记忆文档
 | 入口 | 路径 |
 | --- | --- |
 | 项目记忆索引 | [`.codebuddy/memory/MEMORY.md`](../.codebuddy/memory/MEMORY.md) |

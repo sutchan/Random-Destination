@@ -1,7 +1,7 @@
 # 已完成任务归档
 
 > 本文件归档已经实现/达标的任务（来自审查报告"亮点"与本轮修复）。
-> 最后更新：2026-11-08
+> 最后更新：2026-12-11
 
 ## 已达标项（审查基线）
 - [x] **D-01** XSS 防护达标（归档 2026-11-08）：AI `intro` 经 React 转义，`link` 经 `URL` 协议校验。
@@ -28,6 +28,10 @@
 - [x] **T-15** 健壮性：`use-destination` 去重 `JSON.parse`。
 - [x] **T-16** 文档修正：`specification.md` 目录树 + `.env.example` 补 `GEMINI_MODEL`。
 
+## 本轮已完成的社区治理任务（2026-12-11）
+- [x] **D-06** 社区健康文件：新建 `.github/` 目录，补齐 `CONTRIBUTING.md`（贡献指南）、`CODE_OF_CONDUCT.md`（贡献者公约 2.1 简体中文版）、`SECURITY.md`（安全策略）、`SUPPORT.md`（获取支持）、`GOVERNANCE.md`（维护者与治理）、`ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml`、`PULL_REQUEST_TEMPLATE.md`、`workflows/README.md`。
+- [x] **D-07** 版本基线校正：洞察面板提交已在源文件头标注 v3.6.0 但权威源 `package.json#version` 仍为 3.5.0；本轮统一至 3.6.0 并同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值、`next.config.ts` 与 `app/lib/version.ts` 文件头、README 版本标题、`docs/` 各文档版本基线、`docs/openapi.yaml` 的 `info.version`，CHANGELOG 补 [3.6.0] 小节。
+
 ## 归档统计
-- 已归档：22 项（基线 5 + 实现 11 + 二轮 6）
-- 最后更新：2026-11-13
+- 已归档：24 项（基线 5 + 实现 11 + 二轮 6 + 社区治理 2）
+- 最后更新：2026-12-11

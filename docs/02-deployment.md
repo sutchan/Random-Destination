@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 版本基线：应用 v3.5.0 / 数据 v1.4.0｜最后更新：2026-11-25
+> 版本基线：应用 v3.6.0 / 数据 v1.4.0｜最后更新：2026-12-11
 > 返回：[文档索引](INDEX.md)｜事实基线：当前工作树；未验证项见 [`tasks.md`](tasks.md)
 
 ## 目录
@@ -18,7 +18,7 @@
 | 依赖 | 要求 | 证据/说明 |
 | --- | --- | --- |
 | Node.js | 仓库记录 `26.13.1`（`.nvmdrc:1`，文件名非标准）；`package.json` **无 engines 字段** | Next 15 + React 19 需现代 Node；建议使用受支持的 LTS（如 20 LTS），但仓库未声明，列为待验证项 D-04 |
-| npm | 与 Node 配套；`package-lock.json` v3 | `npm ci` 可用（lock root 3.5.0 与 package.json 同步） |
+| npm | 与 Node 配套；`package-lock.json` v3 | `npm ci` 可用（lock root 3.6.0 与 package.json 同步） |
 | Gemini API Key | 必需（AI 功能） | `.env.example:12`；无 key 时 `/api/destination` 返回 500 |
 | 网络 | 构建期 `next/font/google` 需访问字体源 | `app/layout.tsx:5`；离线构建风险（O-09） |
 | 运行环境 | Node 服务进程 | `output: 'standalone'`（`next.config.ts:74`）；不支持纯静态托管 |

@@ -1,7 +1,7 @@
-// app/lib/version.ts v3.5.0
+// app/lib/version.ts v3.6.0
 // 版本单一来源由 package.json#version 经 next.config.ts 注入 NEXT_PUBLIC_APP_VERSION；
 // build 编号由 next.config.ts 在构建期生成（yymmddhhmm，10 位），缺失时回退 "dev"。
-export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "3.5.0"
+export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || "3.6.0"
 
 export const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID || "dev"
 

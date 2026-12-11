@@ -1,6 +1,6 @@
 # 01 项目概述
 
-> 版本基线：应用 v3.5.0 / 数据 v1.4.0｜最后更新：2026-11-25
+> 版本基线：应用 v3.6.0 / 数据 v1.4.0｜最后更新：2026-12-11
 > 返回：[文档索引](INDEX.md)｜权威规范：[`specification.md`](specification.md)
 
 ## 目录
@@ -17,7 +17,7 @@
 “随机目的地大转盘”面向“不知道去哪”的决策场景：用户通过转盘随机抽取旅行目的地，并可借助 AI 获取简要介绍，降低选择成本。
 
 当前代码事实（2026-11-25 核验）：
-- 应用以 Next.js App Router 实现，前端单页 + 服务端 AI 代理；版本权威源为 `package.json#version = 3.5.0`。
+- 应用以 Next.js App Router 实现，前端单页 + 服务端 AI 代理；版本权威源为 `package.json#version = 3.6.0`。
 - 行政区划数据 `app/lib/china-data.ts` 标注 v1.4.0，**实际仅含“省 → 市/区”两级**，无第三级县级子节点；README 宣称的“省→市→县三级抽签”中，第三级下钻会得到空转盘（已知差距 G-01）。
 - 未发现 CI/CD、Docker、vercel.json、firebase.json 等部署配置（见 `02-deployment.md`）。
 

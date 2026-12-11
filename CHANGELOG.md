@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [3.6.0]
+### Added
+- **洞察面板**: 新增 `app/components/insight/` 洞察组件族（`insight-panel` / `insight-hero` / `insight-ribbon` / `insight-brief` / `insight-placeholder`），替换原「结果卡片」`winner-card.tsx`。
+- **洞察纯逻辑模块**: 新增 `app/lib/insight.ts`，提供层级解析（省/市/县/自定义）、落点色带构建（超 40 项自动区间聚合）、候选池位次计算，与 React 解耦便于单测。
+- **洞察单元测试**: 新增 `app/lib/__tests__/insight.test.ts`。
+- **Community Health Files**: 新增 `.github/` 目录，补齐仓库社区标准文件：
+  - `CONTRIBUTING.md` — 贡献指南（开发环境、质量门禁、代码规范、版本号规则、提交与 PR 流程、文档与任务管理）。
+  - `CODE_OF_CONDUCT.md` — 贡献者公约 2.1（简体中文版），含监督渠道与四级处理方针。
+  - `SECURITY.md` — 安全策略（支持版本、私密报告渠道、响应时限、认可/不认可行为、安全设计说明）。
+  - `SUPPORT.md` — 获取支持（文档导流、提问渠道、提问前准备、常见问题速览）。
+  - `GOVERNANCE.md` — 维护者与治理（决策方式、权威来源、维护者席位、行为准则执行）。
+  - `ISSUE_TEMPLATE/bug_report.yml` / `feature_request.yml` / `config.yml` — Issue 表单模板与导流链接。
+  - `PULL_REQUEST_TEMPLATE.md` — PR 模板（变更类型、测试说明、影响面与版本号同步清单）。
+  - `workflows/README.md` — 说明当前尚无 CI，CI 建设任务见 `docs/tasks.md` O-06。
+
+### Changed
+- **版本统一**: `package.json#version` 升至 **3.6.0**，并同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值、`next.config.ts` 与 `app/lib/version.ts` 文件头、README 版本标题、`docs/` 各文档版本基线与 `docs/openapi.yaml` 的 `info.version`。此前洞察面板提交已在源文件头标注 v3.6.0 但权威源仍为 3.5.0，本次一并校正。
+- **i18n**: `app/locales/{en,zh-CN}.ts` 补齐洞察面板相关词条（`insightReset` / `insightEmptyWheel` / `insightIdleTitle` / `insightIdleDesc` / `insightIdleCandidates` / `insightHitCellLabel` / `insightCandidates` / `insightRank` / `insightRankUnknown` / `insightMetricCandidates` / `insightMetricRank` / `insightMetricLevel` / `insightBriefLabel` / `back`），两语言键一一对应。
+
 ## [3.5.0]
 ### Changed
 - **版本统一**: 确立 `package.json#version` 为唯一版本源，全局对齐至 v3.5.0；页脚改为构建期注入 `V<semver>· build <10位>`（见 `next.config.ts` 与 `app/lib/version.ts`）。

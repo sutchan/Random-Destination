@@ -1,4 +1,4 @@
-// next.config.ts v3.5.0
+// next.config.ts v3.6.0
 import type {NextConfig} from 'next';
 import withPWA from 'next-pwa';
 import { readFileSync } from 'node:fs';
