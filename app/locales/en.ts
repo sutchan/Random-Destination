@@ -38,6 +38,32 @@ const en = {
   browseRegions: "Browse Regions",
   all: "All Provinces",
   switchToList: "Please switch to a custom list to add destinations.",
+
+  // ---- 洞察界面（Insight Panel）----
+  insightLevelProvince: "Province",
+  insightLevelCity: "City",
+  insightLevelCounty: "County",
+  insightLevelCustom: "Custom List",
+  insightHierarchyLabel: "Destination hierarchy",
+  insightDrillCity: "Spin for a City",
+  insightDrillCounty: "Spin for a County",
+  insightAddFavorite: "Add to favorites",
+  insightRemoveFavorite: "Remove from favorites",
+  insightRibbonLabel: "Candidate Pool",
+  insightHitCellLabel: "Winning candidate",
+  insightCandidates: "Candidates",
+  insightRank: "Rank",
+  insightRankUnknown: "Not in pool",
+  insightMetricCandidates: "Pool Size",
+  insightMetricRank: "Hit Rank",
+  insightMetricLevel: "Level",
+  insightBriefLabel: "AI Travel Brief",
+  insightEmptyWheel: "Add destinations to start spinning",
+  insightIdleTitle: "Awaiting the Draw",
+  insightIdleDesc: "Spin the wheel to reveal your destination and unlock its travel brief.",
+  insightIdleCandidates: "Pool",
+  insightReset: "Reset",
+  back: "Back",
 };
 
 export default en;

@@ -1,4 +1,4 @@
-// app/page.tsx v3.5.0
+// app/page.tsx v3.6.0
 "use client"
 
 import * as React from "react"
@@ -17,11 +17,14 @@ import zhCN from "@/app/locales/zh-CN"
 const SettingsSheet = dynamic(() => import("@/app/components/settings-sheet").then(m => ({ default: m.SettingsSheet })), {
   ssr: false,
 })
-const WinnerCard = dynamic(() => import("@/app/components/winner-card").then(m => ({ default: m.WinnerCard })), {
+const InsightPanel = dynamic(() => import("@/app/components/insight/insight-panel").then(m => ({ default: m.InsightPanel })), {
   ssr: false,
   loading: () => (
-    <div className="w-full max-w-md h-48 bg-muted/30 rounded-xl animate-pulse" />
+    <div className="h-64 w-full animate-pulse rounded-2xl border border-hairline bg-muted/30" />
   ),
+})
+const InsightPlaceholder = dynamic(() => import("@/app/components/insight/insight-placeholder").then(m => ({ default: m.InsightPlaceholder })), {
+  ssr: false,
 })
 
 // PERF-001: Move locales outside component to prevent recreation on each render
@@ -73,7 +76,6 @@ export default function Page() {
       return activeList.items
     }
   }, [activeListId, activeList.items, drillDownPath])
-
   React.useEffect(() => {
     if (activeListId !== "preset-provinces" && drillDownPath.length > 0) {
       setDrillDownPath([])
@@ -196,61 +198,64 @@ export default function Page() {
         />
       </AppHeader>
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-6 md:py-12 flex flex-col items-center justify-center gap-8">
-        <div id="wheel-wrapper" className="w-full max-w-4xl flex flex-col items-center justify-center space-y-8">
-          {drillDownPath.length > 0 && (
-            <div id="drill-down-nav" className="flex items-center gap-2 text-sm font-medium text-muted-foreground bg-muted/50 px-4 py-2 rounded-full">
-              <Button variant="ghost" size="sm" className="h-6 px-2" onClick={resetDrillDown}>
-                <RotateCcw className="w-3 h-3 mr-1" />
-                {lang === "zh-CN" ? "重置" : "Reset"}
-              </Button>
-              {drillDownPath.map((name, i) => (
-                <React.Fragment key={i}>
-                  <ChevronRight className="w-3 h-3" />
-                  <span className={i === drillDownPath.length - 1 ? "text-foreground" : ""}>{name}</span>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-6 md:py-10">
+        {/* 桌面双栏：左转盘 / 右洞察；移动端纵向堆叠 */}
+        <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
+          {/* 左栏：转盘舞台 */}
+          <div id="wheel-wrapper" className="flex flex-col items-center gap-6">
+            {drillDownPath.length > 0 && (
+              <div id="drill-down-nav" className="flex flex-wrap items-center gap-1.5 rounded-full border border-hairline bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
+                <Button variant="ghost" size="sm" className="h-6 px-2 text-xs" onClick={resetDrillDown}>
+                  <RotateCcw className="mr-1 h-3 w-3" />
+                  {t.insightReset}
+                </Button>
+                {drillDownPath.map((name, i) => (
+                  <React.Fragment key={i}>
+                    <ChevronRight className="h-3 w-3 opacity-50" />
+                    <span className={i === drillDownPath.length - 1 ? "text-foreground" : ""}>{name}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
 
-          <Wheel
-            key={`${activeListId}-${drillDownPath.join("-")}`}
-            items={currentLevelItems}
-            onSpinEnd={handleSpinEnd}
-            spinText={t.startSpin}
-            spinningText={t.spinning}
-          />
+            <Wheel
+              key={`${activeListId}-${drillDownPath.join("-")}`}
+              items={currentLevelItems}
+              onSpinEnd={handleSpinEnd}
+              spinText={t.startSpin}
+              spinningText={t.spinning}
+              emptyText={t.insightEmptyWheel}
+            />
+          </div>
 
-          {winner && (
-            <div className="flex flex-col items-center gap-4 w-full max-w-md">
-              <WinnerCard
+          {/* 右栏：洞察面板 */}
+          <div id="insight-stage" className="w-full">
+            {winner ? (
+              <InsightPanel
                 t={t}
                 winner={winner}
+                candidates={currentLevelItems}
+                hitIndex={currentLevelItems.indexOf(winner)}
+                path={drillDownPath}
+                isPreset={activeListId === "preset-provinces"}
                 favorites={favorites}
                 toggleFavorite={toggleFavorite}
+                canDrillDown={canDrillDown}
                 isLoadingDetails={isLoadingDetails}
                 destinationDetails={destinationDetails}
                 error={error}
                 onRetry={() => winner && fetchDestinationDetails(winner)}
                 onClose={() => setWinner(null)}
+                onDrillDown={handleDrillDown}
               />
-
-              {canDrillDown && (
-                <Button
-                  id="drill-down-button"
-                  onClick={handleDrillDown}
-                  className="w-full py-6 text-lg font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all"
-                >
-                  {drillDownPath.length === 0 ? (lang === "zh-CN" ? "进入市级抽签" : "Spin for City") : (lang === "zh-CN" ? "进入县级抽签" : "Spin for County")}
-                  <ChevronRight className="ml-2 w-5 h-5" />
-                </Button>
-              )}
-            </div>
-          )}
+            ) : (
+              <InsightPlaceholder t={t} candidateCount={currentLevelItems.length} />
+            )}
+          </div>
         </div>
       </main>
 
-      <footer id="app-footer" className="py-6 border-t text-center text-xs text-muted-foreground">
+      <footer id="app-footer" className="border-t py-6 text-center text-xs text-muted-foreground">
         <div className="container mx-auto px-4">
           <p>© 2026 Random Destination Wheel {VERSION_LABEL} | Data v1.4.0. All rights reserved.</p>
         </div>

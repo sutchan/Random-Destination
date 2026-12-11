@@ -1,4 +1,6 @@
-// locales/zh-CN.ts v3.4.0
+// locales/zh-CN.ts v3.6.0
+import type { Translation } from "./en"
+
 const zhCN = {
   title: "随机目的地大转盘",
   shortTitle: "目的地转盘",
@@ -38,6 +40,32 @@ const zhCN = {
   browseRegions: "浏览行政区划",
   all: "全部省份",
   switchToList: "请切换到自定义列表后再添加目的地。",
-};
+
+  // ---- 洞察界面（Insight Panel）----
+  insightLevelProvince: "省级",
+  insightLevelCity: "市级",
+  insightLevelCounty: "县级",
+  insightLevelCustom: "自定义列表",
+  insightHierarchyLabel: "目的地层级",
+  insightDrillCity: "进入市级抽签",
+  insightDrillCounty: "进入县级抽签",
+  insightAddFavorite: "加入收藏",
+  insightRemoveFavorite: "取消收藏",
+  insightRibbonLabel: "候选池",
+  insightHitCellLabel: "命中的候选项",
+  insightCandidates: "候选项",
+  insightRank: "位次",
+  insightRankUnknown: "不在候选池中",
+  insightMetricCandidates: "候选规模",
+  insightMetricRank: "命中位次",
+  insightMetricLevel: "当前层级",
+  insightBriefLabel: "AI 旅行速读",
+  insightEmptyWheel: "请先添加目的地",
+  insightIdleTitle: "等待揭晓",
+  insightIdleDesc: "转动转盘揭晓目的地，并解锁它的旅行速读。",
+  insightIdleCandidates: "候选池",
+  insightReset: "重置",
+  back: "返回",
+} satisfies Translation;
 
 export default zhCN;

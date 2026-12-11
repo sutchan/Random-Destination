@@ -11,13 +11,15 @@ interface WheelProps {
   onSpinEnd: (result: string) => void
   spinText: string
   spinningText: string
+  /** 空列表时的提示文案（走 i18n） */
+  emptyText: string
 }
 
 // 落点数学与段生成已提取至纯函数模块（便于测试，且不依赖 React）
 import { generateWheelSegments, computeTargetRotation } from "@/app/lib/wheel-math"
 
 // rerender-memo: Wrap with React.memo
-export const Wheel = React.memo(function Wheel({ items, onSpinEnd, spinText, spinningText }: WheelProps) {
+export const Wheel = React.memo(function Wheel({ items, onSpinEnd, spinText, spinningText, emptyText }: WheelProps) {
   const [isSpinning, setIsSpinning] = React.useState(false)
   const rotation = useMotionValue(0)
   const rotated = useTransform(rotation, (v) => `${v}deg`)
@@ -74,9 +76,9 @@ export const Wheel = React.memo(function Wheel({ items, onSpinEnd, spinText, spi
   // rendering-conditional-render: Use ternary, not && for conditionals
   if (items.length === 0) {
     return (
-      <div className="relative flex items-center justify-center w-72 h-72 md:w-96 md:h-96 rounded-full border-2 border-dashed border-muted-foreground/30 bg-muted/20">
-        <p className="text-sm text-muted-foreground text-center px-8">
-          请先添加目的地
+      <div className="relative flex h-72 w-72 items-center justify-center rounded-full border-2 border-dashed border-muted-foreground/30 bg-muted/20 md:h-96 md:w-96">
+        <p className="px-8 text-center text-sm text-muted-foreground">
+          {emptyText}
         </p>
       </div>
     )

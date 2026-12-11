@@ -10,7 +10,7 @@ export interface WheelSegment {
   textRotation: number
 }
 
-const SEGMENT_COLORS = [
+export const SEGMENT_COLORS = [
   "hsl(var(--primary))",
   "hsl(142, 71%, 45%)",
   "hsl(38, 92%, 50%)",

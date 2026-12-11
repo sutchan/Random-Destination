@@ -492,7 +492,7 @@ export const SettingsSheet = React.memo(function SettingsSheet({
             {browseLevel > 0 && (
               <Button variant="outline" size="sm" onClick={handleBrowseBack} className="gap-2">
                 <ChevronRight className="w-4 h-4 rotate-180" />
-                Back
+                {t.back}
               </Button>
             )}
 

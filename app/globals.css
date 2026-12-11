@@ -32,6 +32,14 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
+  /* ---- 洞察界面专用语义色（Insight semantic palette）---- */
+  /* 深墨蓝：承载标题与数据主视觉；琥珀金：强调命中/焦点态 */
+  --color-ink: hsl(var(--ink));
+  --color-ink-foreground: hsl(var(--ink-foreground));
+  --color-amber-accent: hsl(var(--amber-accent));
+  --color-amber-accent-foreground: hsl(var(--amber-accent-foreground));
+  --color-hairline: hsl(var(--hairline));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -67,6 +75,13 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
 
+    /* 洞察界面语义色：深墨蓝承载主视觉，琥珀金标记命中焦点 */
+    --ink: 222 47% 11%;
+    --ink-foreground: 40 30% 98%;
+    --amber-accent: 38 92% 50%;
+    --amber-accent-foreground: 30 60% 12%;
+    --hairline: 214.3 31.8% 87%;
+
     --radius: 0.5rem;
   }
 
@@ -98,6 +113,13 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
+
+    /* 洞察界面语义色（暗色）：墨蓝提亮，琥珀保持饱和以维持焦点对比 */
+    --ink: 222 44% 96%;
+    --ink-foreground: 222 47% 10%;
+    --amber-accent: 38 94% 58%;
+    --amber-accent-foreground: 30 60% 10%;
+    --hairline: 217.2 32.6% 24%;
   }
 }
 
