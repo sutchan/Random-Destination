@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用疑问 / 求助
+    url: https://github.com/sutchan/Random-Destination/blob/main/docs/06-faq-troubleshooting.md
+    about: 常见问题与故障排查请先查看 FAQ；仍有疑问请开 Issue 并以 `Q:` 开头标题。
+  - name: 参与开发
+    url: https://github.com/sutchan/Random-Destination/blob/main/.github/CONTRIBUTING.md
+    about: 提交 Pull Request 前请阅读贡献指南（分支、提交格式、版本号与门禁要求）。
+  - name: 报告安全漏洞
+    url: https://github.com/sutchan/Random-Destination/blob/main/.github/SECURITY.md
+    about: 请勿公开披露漏洞，改为按安全策略走私密报告渠道。

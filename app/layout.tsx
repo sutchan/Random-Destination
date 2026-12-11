@@ -1,11 +1,19 @@
-// app/layout.tsx v3.5.0
+// app/layout.tsx v3.6.0
 import type {Metadata, Viewport} from 'next';
 import './globals.css'; // Global styles
 import { ThemeProvider } from "@/app/components/theme-provider"
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import { cn } from "@/app/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+// 自托管 Geist（O-09）：next/font/google 需在构建期访问 fonts.googleapis.com/gstatic，
+// 受限网络下会超时阻塞构建；改用 next/font/local 后完全离线可用。
+const geist = localFont({
+  src: "./fonts/Geist-latin.woff2",
+  subsets: ["latin"],
+  weight: "100 900",
+  variable: "--font-sans",
+  display: "swap",
+});
 
 // SEO/GEO: 站点基础 URL，部署时通过 NEXT_PUBLIC_SITE_URL 环境变量覆盖
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sutchan.github.io';
