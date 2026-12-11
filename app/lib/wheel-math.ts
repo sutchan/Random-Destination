@@ -1,4 +1,4 @@
-// app/lib/wheel-math.ts v3.5.0
+// app/lib/wheel-math.ts v3.7.0
 // 转盘落点纯函数，便于单元测试且不依赖 React/DOM。
 
 export interface WheelSegment {

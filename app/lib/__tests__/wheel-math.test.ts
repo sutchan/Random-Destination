@@ -1,4 +1,4 @@
-// app/lib/__tests__/wheel-math.test.ts v3.6.0
+// app/lib/__tests__/wheel-math.test.ts v3.7.0
 import { describe, it, expect } from "vitest"
 import { computeTargetRotation, generateWheelSegments, computeTextLayout } from "../wheel-math"
 

@@ -1,4 +1,4 @@
-// hooks/use-destination.ts v3.5.0
+// hooks/use-destination.ts v3.7.0
 import * as React from "react"
 
 export type DestinationList = {

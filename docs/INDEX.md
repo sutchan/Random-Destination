@@ -1,7 +1,7 @@
 # 文档索引 — Random Destination Wheel
 
-> 版本基线：应用 v3.6.0 / 数据 v1.4.0｜最后更新：2026-12-11
-> 事实基线：当前工作树（HEAD `86fa183` + 未提交文档/代码改动）。本文是文档体系入口，权威实现规范见 [`specification.md`](specification.md)。
+> 版本基线：应用 v3.7.0 / 数据 v1.4.0｜最后更新：2026-12-12
+> 事实基线：当前工作树（HEAD `8438755` + 未提交文档/代码改动）。本文是文档体系入口，权威实现规范见 [`specification.md`](specification.md)。
 
 ## 目录结构
 

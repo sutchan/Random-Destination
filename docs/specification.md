@@ -3,7 +3,7 @@
 > 文档角色：**权威项目规范（single source of truth）**。所有术语、目录结构、状态契约与关键实现参数以本文为准。
 > 适用范围：全体贡献者与 AI 协作代理；约束等级见 §1。
 > 关联文档：`docs/QUICK_REFERENCE.md`（速查）、`docs/WIREFRAME_SPEC.md`（UI/UX 原型）、`docs/tasks.md`（任务与进度）、`docs/tasks-done.md`（已归档）。
-> 版本基线：应用 **v3.6.0**（权威源 `package.json#version`）、数据 **v1.4.0**（`app/lib/china-data.ts`）。最后更新：2026-12-11。
+> 版本基线：应用 **v3.7.0**（权威源 `package.json#version`）、数据 **v1.4.0**（`app/lib/china-data.ts`）。最后更新：2026-12-12。
 
 ---
 
@@ -123,7 +123,7 @@ e:/Github/Random-Destination/
 | Lint | `npm run lint` | 需在依赖完整环境执行 |
 | 单测 | `npm run test` | 仅 `wheel-math` 覆盖，待补充 |
 | 构建 | `npm run build` | 需在依赖完整环境执行 |
-| 依赖 | `npm ci` | package.json 与 lock 已同步（root 3.6.0，含 vitest） |
+| 依赖 | `npm ci` | package.json 与 lock 已同步（root 3.7.0，含 vitest） |
 
 > 环境注意：本地 `node_modules/.bin` 为空时所有脚本失败属环境问题，非代码错误；`.nvmdrc`（应为 `.nvmrc`）与构建验证问题见 G-08。
 

@@ -1,4 +1,4 @@
-// app/page.tsx v3.6.0
+// app/page.tsx v3.7.0
 "use client"
 
 import * as React from "react"

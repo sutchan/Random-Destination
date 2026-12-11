@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [3.7.0]
+### Added
+- **转盘文字排版自适应**: `app/lib/wheel-math.ts` 新增 `computeTextLayout(itemCount)`，按扇区数分档返回 `{ fontSize, maxChars, textRadius }`；`WheelSegment` 增加 `fontSize` 字段，`generateWheelSegments` 依此计算文字半径并截断超长名称，`app/components/wheel.tsx` 改用 `segment.fontSize` 取代原先硬编码的 `items.length > 8 ? "3" : "3.8"`。
+- **排版单测**: `app/lib/__tests__/wheel-math.test.ts` 新增 4 例，覆盖分档单调性、34 扇区字号下限、自适应字号与截断、半径外移。
+
+### Changed
+- **版本统一**: `package.json#version` 升至 **3.7.0**，同步 `package-lock.json`（root）、`app/lib/version.ts` 兜底值与文件头、`next.config.ts` 文件头、README 版本标题、`docs/` 各文档版本基线、`docs/openapi.yaml` 的 `info.version`、`.github/SUPPORT.md` 版本标签示例，以及本轮改动文件的文件头版本注释。
+- **lint 门禁清零（O-18）**: 修复 `eslint-config-next` v16 新启用的 `react-hooks/set-state-in-effect` 三处报错——`app/components/mode-toggle.tsx` 改用 `useSyncExternalStore` 取代 effect 内 setState；`app/hooks/use-destination.ts` 改用模块级缓存 + `useState` 惰性初始化取代恢复 effect；`app/page.tsx` 改用 `effectiveDrillPath` 渲染期派生取代重置 effect。
+
+### Fixed
+- **转盘文字重叠**: 34 个省级名称在 384px 转盘内原以固定字号 3 渲染且文字半径固定，标签相互压盖不可读；现按扇区数自适应字号（>30 档降至 1.9）、截断长度（2 字符）与文字半径（36），实测相邻标签包围盒仅余 1–3px 边缘接触，无实质重叠。
+- **暗色主题主视觉**: `app/globals.css` 暗色 `--ink` 由 `222 44% 96%` 修正为 `222 40% 14%`，此前主视觉面板在暗色下呈大块惨白。
+
 ## [3.6.0]
 ### Added
 - **洞察面板**: 新增 `app/components/insight/` 洞察组件族（`insight-panel` / `insight-hero` / `insight-ribbon` / `insight-brief` / `insight-placeholder`），替换原「结果卡片」`winner-card.tsx`。

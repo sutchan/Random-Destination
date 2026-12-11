@@ -1,6 +1,6 @@
 # 02 安装部署指南
 
-> 版本基线：应用 v3.6.0 / 数据 v1.4.0｜最后更新：2026-12-11
+> 版本基线：应用 v3.7.0 / 数据 v1.4.0｜最后更新：2026-12-12
 > 返回：[文档索引](INDEX.md)｜事实基线：当前工作树；未验证项见 [`tasks.md`](tasks.md)
 
 ## 目录
@@ -18,7 +18,7 @@
 | 依赖 | 要求 | 证据/说明 |
 | --- | --- | --- |
 | Node.js | 仓库记录 `26.13.1`（`.nvmdrc:1`，文件名非标准）；`package.json` **无 engines 字段** | Next 15 + React 19 需现代 Node；建议使用受支持的 LTS（如 20 LTS），但仓库未声明，列为待验证项 D-04 |
-| npm | 与 Node 配套；`package-lock.json` v3 | `npm ci` 可用（lock root 3.6.0 与 package.json 同步） |
+| npm | 与 Node 配套；`package-lock.json` v3 | `npm ci` 可用（lock root 3.7.0 与 package.json 同步） |
 | Gemini API Key | 必需（AI 功能） | `.env.example:12`；无 key 时 `/api/destination` 返回 500 |
 | 网络 | 构建期 `next/font/google` 需访问字体源 | `app/layout.tsx:5`；离线构建风险（O-09） |
 | 运行环境 | Node 服务进程 | `output: 'standalone'`（`next.config.ts:74`）；不支持纯静态托管 |
@@ -75,7 +75,7 @@ npm run test        # Vitest（当前仅 wheel-math.test.ts）
 npm run build       # 生产构建
 npm start           # 启动生产服务器（默认 3000）
 ```
-> 当前工作树 `node_modules/.bin` 为空，以上命令**尚未在完整依赖环境验证**（任务 T-17）。
+> 门禁命令已在完整依赖环境验证通过（`tsc --noEmit` / `npm run lint` / `npm run test` / `next build`，见归档 V-01）；`npm ci` 的干净安装实跑仍待补（任务 V-06）。
 
 ### 5.2 运行期冒烟检查
 1. 打开 `http://localhost:3000`，确认转盘渲染、语言/主题切换可用。

@@ -1,4 +1,4 @@
-// app/layout.tsx v3.6.0
+// app/layout.tsx v3.7.0
 import type {Metadata, Viewport} from 'next';
 import './globals.css'; // Global styles
 import { ThemeProvider } from "@/app/components/theme-provider"

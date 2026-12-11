@@ -1,14 +1,15 @@
 # 已完成任务归档
 
 > 本文件归档已经实现/达标的任务（来自审查报告"亮点"与本轮修复）。
-> 最后更新：2026-12-11
+> 最后更新：2026-12-12
 
 ## 已达标项（审查基线）
-- [x] **D-01** XSS 防护达标（归档 2026-11-08）：AI `intro` 经 React 转义，`link` 经 `URL` 协议校验。
-- [x] **D-02** API 密钥隔离达标（归档 2026-11-08）：`GEMINI_API_KEY` 仅服务端读取。
-- [x] **D-03** 语义化 id 体系达标（归档 2026-11-08）：`app-container`/`main-content`/`wheel-*`/`btn-*`/`settings-sheet` 等。
-- [x] **D-04** 性能优化达标（归档 2026-11-08）：confetti 动态导入、`ssr:false` 组件、`React.memo`、段缓存、`useCallback`/`useMemo`。
-- [x] **D-05** API 输入校验与限流达标（归档 2026-11-08）：`location` 类型+长度+清洗、10/min 限流。
+> 以下为 2026-11-08 审查报告「亮点」条目，原以 D 编号与「文档完善」系列（D-01~D-05）冲突，现统一改为 B 编号。
+- [x] **B-01** XSS 防护达标（归档 2026-11-08）：AI `intro` 经 React 转义，`link` 经 `URL` 协议校验。
+- [x] **B-02** API 密钥隔离达标（归档 2026-11-08）：`GEMINI_API_KEY` 仅服务端读取。
+- [x] **B-03** 语义化 id 体系达标（归档 2026-11-08）：`app-container`/`main-content`/`wheel-*`/`btn-*`/`settings-sheet` 等。
+- [x] **B-04** 性能优化达标（归档 2026-11-08）：confetti 动态导入、`ssr:false` 组件、`React.memo`、段缓存、`useCallback`/`useMemo`。
+- [x] **B-05** API 输入校验与限流达标（归档 2026-11-08）：`location` 类型+长度+清洗、10/min 限流。
 
 ## 本轮已完成的实现任务（2026-11-08）
 - [x] **T-01** 版本统一：确立 `package.json` 为权威源（3.5.0），页脚注入 `VERSION_LABEL`，README/CHANGELOG 对齐，CHANGELOG 修序。
@@ -40,6 +41,12 @@
 - [x] **V-01** 完整依赖环境下实跑门禁：`tsc --noEmit` 通过、`vitest` 21/21 通过（新增 9 例洞察逻辑用例）、`next build` 可跑通至类型检查阶段（自托管字体后不再卡死）。
 - [x] **G-03（部分）** 清除 `wheel.tsx` 与 `settings-sheet.tsx` 的硬编码中文/英文文案（`请先添加目的地`、`Back`），改走 locale。
 
+## 本轮已完成的门禁清零与转盘排版改进（2026-12-12）
+- [x] **O-18** 修复 `eslint-config-next` v16 新启用的 `react-hooks/set-state-in-effect` 三处报错：`app/components/mode-toggle.tsx` 改用 `useSyncExternalStore` 取代 effect 内 setState；`app/hooks/use-destination.ts` 改用模块级缓存 + `useState` 惰性初始化取代恢复 effect；`app/page.tsx` 改用 `effectiveDrillPath` 渲染期派生取代重置 effect。`npm run lint` 实跑 0 error / 0 warning。
+- [x] **V-07** 洞察界面构建产物实跑验证：`npx next build` 退出码 0，8 个静态页生成，First Load JS 174 kB；本地 `next start` 起服务后于 1440px 桌面与 576px 移动视口实测渲染，确认桌面双栏布局、移动单栏堆叠、洞察面板空态与色带可视化均正确。
+- [x] **T-18** 转盘文字排版随扇区数量自适应：`app/lib/wheel-math.ts` 新增 `computeTextLayout(itemCount)` 分档返回字号/截断长度/文字半径，`WheelSegment` 增加 `fontSize` 字段，`app/components/wheel.tsx` 改用 `segment.fontSize` 取代硬编码字号。修复 34 个省级名称在 384px 转盘内标签相互压盖不可读的缺陷（>30 档字号降至 1.9、截断 2 字符、半径外移至 36），实测相邻标签包围盒无实质重叠；新增 4 例单测。
+
 ## 归档统计
-- 已归档：31 项（基线 5 + 实现 11 + 二轮 6 + 社区治理 2 + 本轮 7）
-- 最后更新：2026-12-11
+- 已归档：32 项（基线 5 + 实现 16 + 社区治理 2 + 洞察重构 6 + 门禁与排版 3）
+- 说明：审查基线条目原以 `D-01`~`D-05` 编号，与「文档完善」系列冲突，已改为 `B-01`~`B-05`；历史 `T-17` 已重编号为 `V-01`。
+- 最后更新：2026-12-12

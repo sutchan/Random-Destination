@@ -1,6 +1,6 @@
 # 06 常见问题解答（FAQ）与故障排除
 
-> 版本基线：应用 v3.6.0｜最后更新：2026-12-11
+> 版本基线：应用 v3.7.0｜最后更新：2026-12-12
 > 返回：[文档索引](INDEX.md)｜面向：用户与运维人员
 
 ## 目录
@@ -37,10 +37,10 @@ A：存在 i18n 硬编码残留（G-03），已登记优化。
 ## 2. 开发者 FAQ
 
 **Q8：为什么 `npm install` 后脚本仍无法运行？**
-A：检查 `node_modules/.bin` 是否为空；当前工作树曾出现依赖不完整，导致 `lint/test/build` 失败属环境问题（T-17）。
+A：检查 `node_modules/.bin` 是否为空；依赖不完整会导致 `lint/test/build` 失败，属环境问题而非代码错误。当前工作树门禁已实跑通过（归档 V-01）；`npm ci` 干净安装的完整实跑仍待补（任务 V-06）。
 
 **Q9：`npm ci` 会不会因版本不一致失败？**
-A：当前 `package.json` 与 `package-lock.json` root 均为 3.6.0，devDeps 含 vitest，文件级比对一致。
+A：当前 `package.json` 与 `package-lock.json` root 均为 3.7.0，devDeps 含 vitest，文件级比对一致。
 
 **Q10：为什么 `next build` 在无网络环境失败？**
 A：`app/layout.tsx` 使用 `next/font/google` 的 Geist，构建期需访问字体源；离线环境需改用本地字体或自托管（O-09）。
