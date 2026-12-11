@@ -27,6 +27,16 @@
 3. 在 `.env` 中设置环境变量。
 4. 启动开发服务器: `npm run dev`。
 
+## 文档
+
+完整文档入口见 [`docs/INDEX.md`](docs/INDEX.md)：
+
+- [01 项目概述](docs/01-overview.md)｜[02 安装部署](docs/02-deployment.md)｜[03 功能模块](docs/03-modules.md)
+- [04 API 文档](docs/04-api.md)（OpenAPI：[`openapi.yaml`](docs/openapi.yaml)）｜[05 用户指南](docs/05-user-guide.md)｜[06 FAQ/故障排除](docs/06-faq-troubleshooting.md)
+- [07 优化建议与未来展望](docs/07-optimization.md)｜[权威规范](docs/specification.md)｜[任务清单](docs/tasks.md)
+
+> 事实提醒：行政区划数据当前仅含省 → 市/区两级，第三级下钻为空（任务 O-01）；`/api/destination` 需 Node 服务端运行时，不支持纯静态托管。
+
 ## 开源协议
 
 MIT

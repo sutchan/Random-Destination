@@ -8,6 +8,11 @@
 - **app/api/destination/route.ts**: 限流器增加 TTL 清理（避免内存泄漏），并取 `x-forwarded-for` 首个 IP 作为限流键。
 - **依赖**: 移除未使用的 `@base-ui/react`、`@hookform/resolvers`；`eslint-config-next` 对齐 Next 15.x。
 - **README.md**: 移除不实功能描述（预算预估/图片预览代码不存在）；清理被提交的 PWA 构建产物（`public/sw.js` 加入 `.gitignore`）。
+- **依赖**: 移除未使用的 `firebase-tools` 与 `autoprefixer`（Tailwind v4 不再需要）；`shadcn` 移入 devDependencies。
+- **i18n/无障碍**: `<html lang>` 随界面语言动态同步；WinnerCard 新增关闭按钮与 `aria-live` 播报。
+- **API**: 上游/生成失败由 500 改为 502，细化错误粒度便于监控。
+- **健壮性**: `use-destination` 避免对同一 localStorage 字符串重复 `JSON.parse`。
+- **文档**: 修正 `docs/specification.md` 目录树（移除已移动的 openspec/ 与已删除的 PWA 产物引用）；`.env.example` 补充 `GEMINI_MODEL` 说明。
 
 ## [3.4.0]
 ### Added

@@ -126,13 +126,19 @@ export function useDestination() {
       }
 
       const savedFavorites = getCachedStorage("destination-favorites")
-      if (savedFavorites && isValidStringArray(JSON.parse(savedFavorites))) {
-        setFavorites(JSON.parse(savedFavorites))
+      if (savedFavorites) {
+        const parsed = JSON.parse(savedFavorites)
+        if (isValidStringArray(parsed)) {
+          setFavorites(parsed)
+        }
       }
 
       const savedHistory = getCachedStorage("destination-history")
-      if (savedHistory && isValidStringArray(JSON.parse(savedHistory))) {
-        setHistory(JSON.parse(savedHistory))
+      if (savedHistory) {
+        const parsed = JSON.parse(savedHistory)
+        if (isValidStringArray(parsed)) {
+          setHistory(parsed)
+        }
       }
     } catch (e) {
       if (process.env.NODE_ENV === "development") {

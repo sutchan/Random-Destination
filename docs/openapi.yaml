@@ -1,0 +1,125 @@
+openapi: 3.0.3
+info:
+  title: Random Destination Wheel API
+  version: 3.5.0
+  description: |
+    服务端 AI 代理接口。浏览器仅调用同源 `/api/destination`，Gemini 密钥仅服务端持有。
+    事实基线：app/api/destination/route.ts（2026-11-25 核验）。
+  contact:
+    name: Sut
+servers:
+  - url: http://localhost:3000
+    description: 本地开发
+  - url: https://sutchan.github.io
+    description: 站点自引用地址（注意：纯静态托管不支持本 API，见 02-deployment.md）
+
+paths:
+  /api/destination:
+    post:
+      operationId: createDestinationInsight
+      summary: 获取目的地 AI 简介与维基百科链接
+      description: |
+        接收地点名称与界面语言，调用 Gemini 返回 JSON。限流 10 次/分钟/IP，键取
+        `x-forwarded-for` 首个 IP；无 API Key 返回 500；上游或解析失败返回 502。
+      tags: [AI]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DestinationRequest'
+            examples:
+              zhCN:
+                summary: 中文请求
+                value:
+                  location: 广东 广州
+                  language: zh-CN
+              en:
+                summary: 英文请求
+                value:
+                  location: Kyoto
+                  language: en
+      responses:
+        '200':
+          description: 成功返回简介与链接
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DestinationResponse'
+              example:
+                intro: 广州是广东省省会，以粤菜和珠江夜景闻名。
+                link: https://zh.wikipedia.org/wiki/%E5%B9%BF%E5%B7%9E
+        '400':
+          description: 参数无效（location 缺失或非字符串）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 无效的地点参数
+        '429':
+          description: 请求过于频繁（>10 次/分钟）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 请求过于频繁，请稍后再试
+        '500':
+          description: 服务端未配置 GEMINI_API_KEY
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 服务器配置错误
+        '502':
+          description: Gemini 上游无响应、JSON 解析失败或结构校验失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: 获取目的地详情失败
+      security: []
+
+components:
+  schemas:
+    DestinationRequest:
+      type: object
+      required: [location]
+      additionalProperties: true
+      properties:
+        location:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: 地点名称；服务端截断至 100 字符并过滤 < > " ' ` ; 字符
+          example: 广东 广州
+        language:
+          type: string
+          enum: [en, zh-CN]
+          description: 界面语言；其他值按英文处理
+          default: zh-CN
+    DestinationResponse:
+      type: object
+      required: [intro, link]
+      properties:
+        intro:
+          type: string
+          description: 不超过 100 字符的简介（由 prompt 约束）
+        link:
+          type: string
+          format: uri
+          description: 仅允许 http/https；非法时回退到维基百科搜索 URL
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: 面向用户的错误信息
+
+tags:
+  - name: AI
+    description: AI 目的地见解（服务端代理）

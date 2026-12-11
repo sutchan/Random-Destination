@@ -10,7 +10,7 @@ import {
 } from "@/app/components/ui/card"
 import { Button } from "@/app/components/ui/button"
 import { Badge } from "@/app/components/ui/badge"
-import { Heart, ExternalLink, RotateCcw, Sparkles, Trophy } from "lucide-react"
+import { Heart, ExternalLink, RotateCcw, Sparkles, Trophy, X } from "lucide-react"
 import type { Translation } from "@/app/locales/en"
 
 interface WinnerCardProps {
@@ -22,6 +22,7 @@ interface WinnerCardProps {
   destinationDetails: { intro: string; link: string } | null
   error: string | null
   onRetry: () => void
+  onClose: () => void
 }
 
 // rerender-memo: Wrap with React.memo to prevent unnecessary re-renders
@@ -34,6 +35,7 @@ export const WinnerCard = React.memo(function WinnerCard({
   destinationDetails,
   error,
   onRetry,
+  onClose,
 }: WinnerCardProps) {
   // js-set-map-lookups: Use Set for O(1) lookup
   const isFavorited = React.useMemo(() => {
@@ -45,8 +47,18 @@ export const WinnerCard = React.memo(function WinnerCard({
   }, [toggleFavorite, winner])
 
   return (
-    <Card id="winner-card" className="w-full max-w-md overflow-hidden border-primary/30 shadow-lg backdrop-blur-sm bg-card/80">
+    <Card id="winner-card" aria-live="polite" className="w-full max-w-md overflow-hidden border-primary/30 shadow-lg backdrop-blur-sm bg-card/80">
       <CardHeader className="text-center bg-gradient-to-b from-primary/10 to-transparent border-b relative overflow-hidden">
+        <Button
+          id="btn-close-winner"
+          variant="ghost"
+          size="icon"
+          onClick={onClose}
+          aria-label={t.close}
+          className="absolute top-2 right-2 z-10"
+        >
+          <X className="h-4 w-4" />
+        </Button>
         {/* Decorative compass element */}
         <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full border border-primary/20 opacity-30" />
         <div className="absolute -top-3 -right-3 w-14 h-14 rounded-full border border-primary/30 opacity-40" />

@@ -1,49 +1,83 @@
-# 任务清单（未完成 + 实时指标）
+# 任务清单（单一任务来源）
 
-> 单一任务来源（single source of truth）。本文件保留任务与状态；已完成项同步归档至 `docs/tasks-done.md`。
-> 最后更新：2026-11-08
-> 来源：代码审查报告（2026-11-08）P0–P3
+> 优先级：P0 阻断合并 ｜ P1 下一迭代 ｜ P2 计划 ｜ P3 探索
+> 状态：todo｜in_progress｜blocked｜done
+> 责任人：`Sut`（仓库作者/维护者，未指派代理）；“—”表示已归档或暂不指派
+> 最后更新：2026-11-25
+> 来源：审查报告（2026-11-08、11-13）、文档体系完善（2026-11-25）、代码/架构/性能/UX 评估（2026-11-25）
+> 已完成项归档：`docs/tasks-done.md`
 
-## 状态图例
-- 优先级：P0｜P1｜P2｜P3
-- 状态：todo｜in_progress｜blocked｜done
+---
 
-## 任务列表
+## 1. 历史修复任务（已归档，摘要）
 
-### P0 — 严重
-- [x] **T-01** 统一版本事实源到 `package.json`（已完成，2026-11-08）
-  - 关联审查 #1。动作落地：`package.json` 升到 3.5.0 为权威源；页脚改构建期注入 `app/lib/version.ts`；README/CHANGELOG 对齐；CHANGELOG 修序（2.5.1 归位、新增 3.5.0）。
-  - 注：未触碰文件的旧头注释（v3.4.0 等）按"禁止全仓库批量刷写"规则保留为信息性残留，以 package.json 为准。
+以下 16 项已完成，详见 `docs/tasks-done.md` 与 CHANGELOG 3.5.0：
+T-01 版本统一；T-02 转盘落点；T-03 依赖清理；T-04 vitest+lint 关卡（代码侧）；T-05 CSP+HSTS；T-06 限流 TTL；T-07 模型可配+解析校验；T-08 README/PWA 清理；T-09 死代码；T-10 sitemap 锚点；T-11 共享 Translation；T-12 依赖卫生；T-13 i18n/无障碍；T-14 API 502；T-15 去重 JSON.parse；T-16 文档路径修正。
 
-### P1 — 高
-- [x] **T-02** 修复转盘落点逻辑（已完成，2026-11-08）
-  - 关联审查 #2。落点数学提取为 `app/lib/wheel-math.ts#computeTargetRotation`，以当前旋转归一化，重复抽奖命中 randomIndex；附单测覆盖。
-- [x] **T-03** 清理冗余/误配依赖（已完成，2026-11-08）
-  - 关联审查 #3。移除 `@base-ui/react`、`@hookform/resolvers`；`eslint-config-next` 对齐到 `^15.4.9`（与 `next@15` 一致）。
-- [x] **T-04** 补测试脚手架 + 恢复构建期 lint 关卡（代码侧完成，2026-11-08；验证 blocked）
-  - 关联审查 #4。新增 `vitest` 依赖与 `test` 脚本；`app/lib/__tests__/wheel-math.test.ts` 覆盖落点数学与段生成；`next.config` 设 `eslint.ignoreDuringBuilds: false`。
-  - **blocked**：本机 `node_modules` 不完整（依赖安装因网络超时未完成），`npm install` 后需执行 `npm run lint`、`npm run test`、`npm run build` 验证。
+---
 
-### P2 — 中
-- [x] **T-05** 收紧 CSP 并补 HSTS（已完成，2026-11-08）
-  - 关联审查 #5、#14。`script-src` 移除 `'unsafe-eval'`，`connect-src` 仅 `'self'`；补充 `Strict-Transport-Security`。
-- [x] **T-06** 限流器加 TTL + 取首个 IP（已完成，2026-11-08）
-  - 关联审查 #7。`getRateLimitKey` 取 `x-forwarded-for` 首个 IP；`pruneRateLimitStore` 清理过期条目防内存泄漏。
-- [x] **T-07** 稳定模型名 + 解析校验（已完成，2026-11-08）
-  - 关联审查 #8。模型名改 `GEMINI_MODEL` 环境变量可覆盖；解析后校验 `intro`/`link` 字段形状。
-- [x] **T-08** README 去夸大 + PWA 产物清理（已完成，2026-11-08）
-  - 关联审查 #9、#6。README 移除"图片预览/预算预估"不实描述；`public/sw.js` 入 `.gitignore` 并删除；删除与 `app/manifest.ts` 冲突的 `public/manifest.json`；移除无引用的 picsum `images.remotePatterns`。
+## 2. 未完成文档完善任务
 
-### P3 — 低
-- [x] **T-09** 清理死代码（已完成，2026-11-08）
-  - 关联审查 #11。删除 `use-mobile.ts`；移除 WinnerCard 未用的 `onClose`/`t.close` 及 locale 中 `close`/`readyToExplore`/`readyDesc` 键；清理调用处。
-- [x] **T-10** 修正 sitemap 锚点（已完成，2026-11-08）
-  - 关联审查 #12。`/#wheel`→`/#wheel-wrapper`，`/#settings`→`/#btn-settings`（指向真实 id）。
-- [x] **T-11** 抽取共享 Translation 类型（已完成，2026-11-08）
-  - 关联审查 #13。`app/locales/en.ts` 导出 `Translation = typeof en`；WinnerCard/SettingsSheet 的 `t` 属性统一复用，杜绝内联类型漂移。
+| ID | 优先级 | 任务 | 状态 | 责任人 | 计划完成 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-01 | P1 | 新建系统文档体系（INDEX/01~07/openapi.yaml） | **done** | Sut | 2026-11-25 | 本轮完成；含目录、索引、版本基线 |
+| D-02 | P1 | OpenAPI 校验：用 Swagger/Validator 校验 `openapi.yaml`，并生成可交互文档 | todo | Sut | 2026-12-02 | 当前为手工对齐 `route.ts`，未机器校验 |
+| D-03 | P1 | 部署文档落地验证：按 `02-deployment.md` 实际执行一次 standalone 部署并回填验证结果 | todo | Sut | 2026-12-05 | 含 reverse proxy 透传 XFF 验证 |
+| D-04 | P2 | 确认 Node 版本要求：统一 `.nvmdrc` → `.nvmrc` 并在 `package.json` 增 `engines` | todo | Sut | 2026-12-09 | 当前 `.nvmdrc=26.13.1`，无 engines |
+| D-05 | P2 | 文档与代码同步机制：在 CI 增加“README/API/CHANGELOG 与版本一致性”检查 | todo | Sut | 2026-12-16 | 依赖 CI 建立（O-06） |
 
-## 实时指标
-- 任务总数：11（P0×1, P1×3, P2×4, P3×3）
-- 已完成：11 ｜ 进行中：0 ｜ 受阻（待验证）：1（T-04 需 `npm install` 后验证）
-- 待办验证项：依赖安装 → `npm run lint` / `npm run test` / `npm run build`
-- 最后更新：2026-11-08
+## 3. 待验证技术细节
+
+| ID | 优先级 | 事项 | 状态 | 责任人 | 计划完成 | 验证方法 |
+| --- | --- | --- | --- | --- | --- | --- |
+| V-01 | P0 | 完整依赖环境下 `npm ci && npm run lint && npm run test && npm run build`（原 T-17） | blocked | Sut | 2026-11-30 | 当前 `node_modules/.bin` 为空，环境阻塞 |
+| V-02 | P1 | `GEMINI_MODEL` 默认 `gemini-3-flash-preview` 是否可用 | todo | Sut | 2026-12-02 | 真实 key 冒烟调用；不可用则改 GA 模型（O-13） |
+| V-03 | P1 | `/manifest.webmanifest` 返回 200；`/manifest.json` 404（G-02） | todo | Sut | 2026-11-30 | `curl -I` + DevTools Application |
+| V-04 | P1 | PWA 安装流程在 Chrome/Safari 实际验证 | todo | Sut | 2026-12-05 | 依赖 O-05 修复 |
+| V-05 | P1 | 三级下钻在修复后覆盖 34 省级抽样（G-01） | todo | Sut | 2026-12-02 | 自动化脚本遍历省级节点 children |
+| V-06 | P2 | `npm ci` 在 lock 同步下无警告完成 | todo | Sut | 2026-11-30 | 与 V-01 一起执行 |
+
+---
+
+## 4. 优化项（来自 `07-optimization.md`，含优先级/责任人/计划完成）
+
+### P0 — 阻断合并
+| ID | 任务 | 责任人 | 计划完成 | 关联 |
+| --- | --- | --- | --- | --- |
+| O-01 | 补齐县级行政区划数据或调整产品表述 | Sut | 2026-12-02 | G-01 / V-05 |
+| O-05 | 修正 manifest 链接为 `/manifest.webmanifest` | Sut | 2026-11-30 | G-02 / V-03 |
+| O-15 | 三级下钻空态改为解释性文案并走 i18n | Sut | 2026-11-30 | G-01 / G-03 |
+
+### P1 — 下一迭代
+| ID | 任务 | 责任人 | 计划完成 | 关联 |
+| --- | --- | --- | --- | --- |
+| O-02 | 移除 setState updater 内副作用 | Sut | 2026-12-09 | G-04 |
+| O-03 | localStorage 写入 try/catch + active-list-id 校验 | Sut | 2026-12-09 | G-05/G-06 |
+| O-04 | zh-CN `satisfies Translation` + 补 `back`/`emptyWheel` 键 | Sut | 2026-12-09 | G-03/G-09 |
+| O-06 | 部署配置：CI（lint/test/build）+ Docker + `.nvmrc` | Sut | 2026-12-16 | D-04/D-05 |
+| O-08 | API 错误结构化（`{error, code}`）并同步 OpenAPI | Sut | 2026-12-12 | 04-api.md |
+| O-10 | 扩充 Vitest 覆盖（route + storage，目标 ≥70%） | Sut | 2026-12-12 | T-04 |
+| O-12 | AI 链接域名白名单 + prompt 防注入 | Sut | 2026-12-12 | G-07 |
+| O-13 | 默认模型改稳定 GA + 可用性探测 | Sut | 2026-12-05 | V-02 |
+
+### P2 — 计划
+| ID | 任务 | 责任人 | 计划完成 | 关联 |
+| --- | --- | --- | --- | --- |
+| O-07 | 限流外部化（Redis / Upstash） | Sut | 2027-01-15 | G-10 |
+| O-09 | 自托管字体消除离线构建风险 | Sut | 2026-12-19 | V-01 |
+| O-11 | 结构化日志与 requestId | Sut | 2027-01-08 | — |
+| O-16 | 拆分 settings-sheet.tsx（547 行 → <200） | Sut | 2027-01-08 | O-02 |
+| O-17 | 键盘操作与读屏完善（WCAG 2.1 AA） | Sut | 2027-01-15 | — |
+
+### P3 — 探索
+| ID | 任务 | 责任人 | 计划完成 | 关联 |
+| --- | --- | --- | --- | --- |
+| O-14 | CSP nonce/hash 移除 `unsafe-inline` 评估 | Sut | 2027-02-01 起 | — |
+
+---
+
+## 5. 实时指标（2026-11-25）
+- 历史归档：16；文档任务：5（done 1 / todo 4）；待验证：6；优化项：17（P0×3, P1×8, P2×5, P3×1）
+- 当前阻塞：V-01（依赖/网络）、V-03~V-04（依赖 O-05）、V-05（依赖 O-01）
+- 文档体系入口：`docs/INDEX.md`；权威规范：`docs/specification.md`
+- 下次更新触发：任一任务状态变化、文档实质变更、版本升级

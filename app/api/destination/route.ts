@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
     if (!response.text) {
       return NextResponse.json(
         { error: "获取目的地详情失败" },
-        { status: 500 }
+        { status: 502 }
       )
     }
 
@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       { error: "获取目的地详情失败" },
-      { status: 500 }
+      { status: 502 }
     )
   }
 }

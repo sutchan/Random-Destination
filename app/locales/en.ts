@@ -28,6 +28,7 @@ const en = {
   startSpin: "Spin Now",
   destinySays: "Destiny says you go to:",
   viewDetails: "View Details",
+  close: "Close",
   loading: "Loading...",
   spinResult: "Spin Result",
   aiThinking: "AI is generating travel tips for you...",

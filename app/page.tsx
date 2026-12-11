@@ -42,6 +42,11 @@ export default function Page() {
 
   const t = locales[lang]
 
+  // i18n: 让 <html lang> 跟随界面语言，提升无障碍与 SEO（SSR 默认 zh-CN，客户端校正）
+  React.useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
   const [winner, setWinner] = React.useState<string | null>(null)
   const [destinationDetails, setDestinationDetails] = React.useState<{ intro: string; link: string } | null>(null)
   const [isLoadingDetails, setIsLoadingDetails] = React.useState(false)
@@ -227,6 +232,7 @@ export default function Page() {
                 destinationDetails={destinationDetails}
                 error={error}
                 onRetry={() => winner && fetchDestinationDetails(winner)}
+                onClose={() => setWinner(null)}
               />
 
               {canDrillDown && (

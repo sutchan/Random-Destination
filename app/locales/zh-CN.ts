@@ -28,6 +28,7 @@ const zhCN = {
   startSpin: "开始抽取",
   destinySays: "天意让你去：",
   viewDetails: "查看详情",
+  close: "关闭",
   loading: "加载中...",
   spinResult: "转盘结果",
   aiThinking: "AI 正在为你生成旅行建议...",
