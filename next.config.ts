@@ -17,12 +17,12 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // SEC-005: 生产环境移除 'unsafe-eval'，禁止内联脚本（改用 nonce/hash 由 Next 注入）
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: https: blob:",
       // SEC-008: 浏览器仅同源调用 /api/destination，无需放行外部 AI 域名
-      "connect-src 'self'",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
       "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",

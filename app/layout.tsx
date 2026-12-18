@@ -4,6 +4,7 @@ import './globals.css'; // Global styles
 import { ThemeProvider } from "@/app/components/theme-provider"
 import localFont from "next/font/local";
 import { cn } from "@/app/lib/utils";
+import GoogleAnalytics from '@/components/google-analytics';
 
 // 自托管 Geist（O-09）：next/font/google 需在构建期访问 fonts.googleapis.com/gstatic，
 // 受限网络下会超时阻塞构建；改用 next/font/local 后完全离线可用。
@@ -215,6 +216,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="zh-CN" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <body suppressHydrationWarning id="root-body">
+        <GoogleAnalytics />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
